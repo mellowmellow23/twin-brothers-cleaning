@@ -24,7 +24,8 @@ import {
   Bug,
   AlertCircle,
   SprayCan,
-  Wrench,
+  FileText,
+  ArrowRight,
 
   type LucideProps,
 } from "lucide-react";
@@ -56,7 +57,8 @@ const registry: Record<LucideIconName, React.ComponentType<LucideProps>> = {
   Bug,
   AlertCircle,
   SprayCan,
-  
+  FileText,
+  ArrowRight,
 };
 
 export function Icon({

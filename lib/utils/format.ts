@@ -8,6 +8,7 @@ const KES_FORMATTER = new Intl.NumberFormat("en-KE", {
 
 export function formatPriceRange(price: PriceRange): string {
   const amount = KES_FORMATTER.format(price.from);
+  if (price.label) return `From ${amount} ${price.label}`;
   const unitLabel: Record<PriceRange["unit"], string> = {
     visit: "per visit",
     room: "per room",

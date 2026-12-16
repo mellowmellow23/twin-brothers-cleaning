@@ -5,13 +5,16 @@ export const primaryNav: NavGroup[] = [
   {
     label: "Services",
     href: "/services",
-    items: services.map(
-      (service): NavLink => ({
-        label: service.shortName,
-        href: service.href,
-        description: service.tagline,
-      })
-    ),
+    // Residential & Hospitality first, then Commercial & Property.
+    items: [...services]
+      .sort((a, b) => (a.audience === b.audience ? 0 : a.audience === "residential" ? -1 : 1))
+      .map(
+        (service): NavLink => ({
+          label: service.shortName,
+          href: service.href,
+          description: service.tagline,
+        })
+      ),
   },
   { label: "About", href: "/about" },
   { label: "Locations", href: "/locations" },

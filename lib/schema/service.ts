@@ -15,7 +15,12 @@ export function serviceSchema(service: ServiceSummary) {
           offers: {
             "@type": "Offer",
             priceCurrency: service.startingPrice.currency,
-            price: service.startingPrice.from,
+            // A starting price, not a fixed price: the final quotation is confirmed per job.
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: service.startingPrice.currency,
+              minPrice: service.startingPrice.from,
+            },
             url: new URL(service.href, siteConfig.url).toString(),
           },
         }

@@ -26,12 +26,16 @@ export interface ServiceSummary {
   startingPrice?: PriceRange;
   href: string;
   keywords?: string[];
+  /** Which homepage pathway the service belongs to. */
+  audience?: "residential" | "commercial";
 }
 
 export interface PriceRange {
   currency: "KES";
   from: number;
   unit: "visit" | "room" | "sqft" | "sqm" | "seat" | "item";
+  /** Optional plain-language basis for the starting price, e.g. "for a 1-bedroom home". */
+  label?: string;
 }
 
 export interface ServiceDetail extends ServiceSummary {
@@ -44,6 +48,16 @@ export interface ServiceDetail extends ServiceSummary {
   process: ProcessStep[];
   faqs: FaqItem[];
   relatedServiceSlugs: string[];
+  /** Overrides the default page title / meta description when present. */
+  seoTitle?: string;
+  seoDescription?: string;
+  /** Accurate description of the hero photo (several services share team photos). */
+  heroAlt?: string;
+  /** Optional extra sections, rendered only when present. */
+  problems?: { title: string; description: string }[];
+  audiences?: string[];
+  safetyNote?: string;
+  coverageNote?: string;
 }
 
 export interface Benefit {
@@ -82,6 +96,8 @@ export interface Testimonial {
   serviceSlug?: string;
   datePublished?: string;
   source?: "google" | "direct";
+  /** Star ratings are only displayed when a verified rating is known. */
+  showRating?: boolean;
 }
 
 export interface Metric {
@@ -175,4 +191,6 @@ export type LucideIconName =
   | "Bug"
   | "AlertCircle"
   | "SprayCan"
+  | "FileText"
+  | "ArrowRight"
   

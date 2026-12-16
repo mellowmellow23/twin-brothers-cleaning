@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/lib/utils/icons";
 import { contactChannels } from "@/lib/data/site";
+import { whatsappHref } from "@/lib/utils/whatsapp";
 
 export interface CTABannerProps {
   title: string;
@@ -11,16 +12,19 @@ export interface CTABannerProps {
   secondaryLabel?: string;
   secondaryHref?: string;
   variant?: "solid" | "outline";
+  /** Message prefilled in the WhatsApp chat, e.g. the service the page is about. */
+  whatsappMessage?: string;
 }
 
 export function CTABanner({
   title,
   description,
-  primaryLabel = "Get a Free Quote",
+  primaryLabel = "Request a Quotation",
   primaryHref = "/contact",
   secondaryLabel = "Call Now",
   secondaryHref,
   variant = "solid",
+  whatsappMessage = "Hello Twin Brothers, I would like a quotation.",
 }: CTABannerProps) {
   const phone = contactChannels.find((c) => c.type === "phone");
   const callHref = secondaryHref ?? phone?.href ?? "/contact";
@@ -71,6 +75,21 @@ export function CTABanner({
             <a href={callHref}>
               <Icon name="PhoneCall" className="size-4" />
               {secondaryLabel}
+            </a>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className={
+              variant === "solid"
+                ? "border-white/25 bg-transparent text-white hover:border-white hover:text-white"
+                : undefined
+            }
+          >
+            <a href={whatsappHref(whatsappMessage)} target="_blank" rel="noopener noreferrer">
+              <Icon name="MessageCircle" className="size-4" />
+              WhatsApp
             </a>
           </Button>
         </div>

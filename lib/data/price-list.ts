@@ -1,9 +1,17 @@
 /**
- * Prices shown on the home page "Services & Prices" section.
- * Edit the numbers here. Keep them in step with the service pages
- * (lib/data/service-details.ts) and the "From" prices (lib/data/services.ts).
+ * SINGLE SOURCE OF TRUTH for prices. The numbers here are the approved prices.
+ * Every other price on the site (service-page text, FAQs, "From" prices in
+ * lib/data/services.ts, structured data) must match them. Run
+ * `npm run check:prices` after editing any price.
+ *
+ * These are starting prices. The final quotation is always confirmed with the
+ * customer before work begins.
  */
-export const whatsappNumber = "254718208407";
+import { contactChannels } from "./site";
+
+/** WhatsApp number in international digits, derived from site.ts (one source). */
+export const whatsappNumber: string =
+  contactChannels.find((channel) => channel.type === "whatsapp")?.href.replace(/\D/g, "") ?? "";
 
 export interface PriceRow {
   label: string;
@@ -26,6 +34,7 @@ export const priceDisplayOrder: string[] = [
   "airbnb-management",
   "restaurant-cleaning",
   "post-construction-cleaning",
+  "commercial-specialist-cleaning",
 ];
 
 export const priceList: Record<string, PriceListEntry> = {
@@ -97,5 +106,9 @@ export const priceList: Record<string, PriceListEntry> = {
   "post-construction-cleaning": {
     note: "After building or renovation",
     rows: [{ label: "Small unit or apartment", price: "From KES 8,000" }],
+  },
+  "commercial-specialist-cleaning": {
+    note: "Commercial dusting, high-level dusting and window cleaning",
+    rows: [{ label: "All specialist work", price: "Quoted after assessment" }],
   },
 };

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { Hero } from "@/components/sections/hero";
 import { SectionHeading } from "@/components/sections/section-heading";
-import { FeatureGrid } from "@/components/sections/feature-grid";
 import { CTABanner } from "@/components/sections/cta-banner";
 import { ServiceCard } from "@/components/cards/service-card";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -18,6 +17,9 @@ export const metadata: Metadata = createMetadata({
   path: "/services",
 });
 
+const residential = services.filter((service) => service.audience === "residential");
+const commercial = services.filter((service) => service.audience === "commercial");
+
 export default function ServicesPage() {
   return (
     <>
@@ -25,83 +27,52 @@ export default function ServicesPage() {
         data={pageGraphSchema([
           webPageSchema({
             path: "/services",
-            name: "Cleaning Services | Twin Brothers Cleaning Service",
+            name: "Cleaning and Pest Control Services | Twin Brothers Cleaning Service",
             description:
-              "Professional cleaning services for homes and businesses in Nakuru.",
+              "Cleaning, pest control and property housekeeping for homes, businesses and hospitality properties in Nakuru.",
           }),
         ])}
       />
 
       <Hero
-        eyebrow="Professional Cleaning Services"
-        title="Reliable cleaning services for every space."
-        description="Whether you need regular home cleaning, deep cleaning, office cleaning or specialist cleaning services, Twin Brothers Cleaning Service delivers dependable results across Nakuru."
-        primaryLabel="Get Free Quote"
+        eyebrow="Our services"
+        title="Cleaning, pest control and property care for Nakuru."
+        description="Services for homes and hospitality properties, and for businesses and commercial properties. Starting prices are shown where available, and the final quotation is confirmed before any work begins."
+        primaryLabel="Request a Quotation"
         primaryHref="/contact"
         secondaryLabel="Contact Us"
         secondaryHref="/contact"
       />
 
-      <section className="container-content py-20">
+      <section className="container-content py-16" aria-labelledby="residential-heading">
         <SectionHeading
-          eyebrow="Our Services"
-          title="Choose the cleaning service you need"
-          description="Every service is delivered by trained professionals using quality equipment and safe cleaning products."
+          eyebrow="Residential & Hospitality"
+          title="Homes, Airbnbs and hospitality properties"
+          description="Home cleaning, upholstery and carpet cleaning, pest control and Airbnb housekeeping."
         />
-
-        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {services.map((service) => (
-            <ServiceCard
-              key={service.slug}
-              service={service}
-            />
+        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {residential.map((service) => (
+            <ServiceCard key={service.slug} service={service} />
           ))}
         </div>
       </section>
 
-      <section className="container-content py-20">
+      <section className="container-content py-16">
         <SectionHeading
-          eyebrow="Why Choose Twin Brothers"
-          title="Cleaning you can rely on"
-          description="We focus on quality, professionalism and customer satisfaction on every job."
+          eyebrow="Commercial & Property"
+          title="Businesses, developments and commercial properties"
+          description="Post-construction, office and specialist cleaning, and commercial kitchens."
         />
-
-        <div className="mt-12">
-          <FeatureGrid
-            columns={4}
-            items={[
-              {
-                icon: "ShieldCheck",
-                title: "Professional Team",
-                description:
-                  "Experienced cleaners committed to delivering excellent results.",
-              },
-              {
-                icon: "Clock",
-                title: "Always On Time",
-                description:
-                  "Reliable appointments with flexible scheduling for homes and businesses.",
-              },
-              {
-                icon: "Sparkles",
-                title: "Quality Cleaning",
-                description:
-                  "Attention to detail with modern equipment and effective cleaning products.",
-              },
-              {
-                icon: "ShieldCheck",
-                title: "Trusted Service",
-                description:
-                  "Honest pricing, dependable staff and customer-focused service.",
-              },
-            ]}
-          />
+        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {commercial.map((service) => (
+            <ServiceCard key={service.slug} service={service} />
+          ))}
         </div>
       </section>
 
       <CTABanner
-        title="Need professional cleaning in Nakuru?"
-        description="Request a free quotation today and let Twin Brothers Cleaning Service handle the hard work."
+        title="Need a quotation?"
+        description="Send us the details of the property and the service you need, and we'll confirm your quotation before any work begins."
       />
     </>
   );

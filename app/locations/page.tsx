@@ -38,6 +38,7 @@ export default function LocationsPage() {
       <div className="container-content">
         <Breadcrumbs items={breadcrumbItems} />
         <SectionHeading
+          as="h1"
           eyebrow="Where we work"
           title="Areas we serve"
           description="Based on Moses Mudavadi Road, Nakuru — currently serving Nakuru town and its surrounding neighbourhoods."

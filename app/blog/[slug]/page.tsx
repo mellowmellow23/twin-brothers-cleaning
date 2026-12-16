@@ -121,7 +121,7 @@ export default async function BlogPostPage({
       <section className="container-content">
         <CTABanner
           title="Ready to book your clean?"
-          description="Call, WhatsApp, or send us your details and we'll confirm a price the same day."
+          description="Call, WhatsApp, or send us your details and we'll confirm your quotation before any work begins."
         />
       </section>
     </div>

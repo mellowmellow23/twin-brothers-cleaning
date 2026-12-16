@@ -80,17 +80,11 @@ export const defaultMetadata: Metadata = {
     "mattress cleaning Nakuru",
     "post construction cleaning Nakuru",
     "deep cleaning Nakuru",
-    "window cleaning Nakuru",
     "upholstery cleaning Nakuru",
     "residential cleaning Nakuru",
     "commercial cleaning Nakuru",
-    "move out cleaning Nakuru",
-    "spring cleaning Nakuru",
     "professional cleaners Nakuru",
     "cleaning company Nakuru",
-    "best cleaning service Nakuru",
-    "affordable cleaning Nakuru",
-    "same day cleaning Nakuru",
     "Twin Brothers Cleaning Service",
     "Twin Brothers Cleaning Nakuru",
     "cleaning and pest control Nakuru",
@@ -104,8 +98,8 @@ export const defaultMetadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   verification: {
-    // TODO: Replace with your actual Google Search Console verification code
-    google: "google-site-verification=7AoEzdzz9_0Jzj8QASMVpdA1wmjMWjn0AHsA0A_OHcY",
+    // Search Console verification token only (without the "google-site-verification=" prefix).
+    google: "7AoEzdzz9_0Jzj8QASMVpdA1wmjMWjn0AHsA0A_OHcY",
   },
   formatDetection: {
     telephone: true,

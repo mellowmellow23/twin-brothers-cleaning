@@ -5,6 +5,8 @@ import { Footer } from "@/components/navigation/footer";
 import { MobileActionBar } from "@/components/navigation/mobile-action-bar";
 import { WhatsAppFloat } from "@/components/navigation/whatsapp-float";
 import { JsonLd } from "@/components/seo/json-ld";
+import { ConversionTracker } from "@/components/analytics/conversion-tracker";
+import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { siteGraphSchema } from "@/lib/schema";
 import { defaultMetadata } from "@/lib/metadata";
 import "./globals.css";
@@ -46,6 +48,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <MobileActionBar />
         <WhatsAppFloat />
+        <ConversionTracker />
+        <GoogleAnalytics />
       </body>
     </html>
   );

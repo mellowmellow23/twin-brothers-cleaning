@@ -7,10 +7,11 @@ export const services: ServiceSummary[] = [
     shortName: "House Cleaning",
     tagline: "Deep, reliable cleaning for every room",
     description:
-      "Regular or one-off residential cleaning with vetted, uniformed teams and a room-by-room checklist.",
+      "Regular or one-off residential cleaning, done room by room against a fixed checklist.",
     icon: "Home",
-    startingPrice: { currency: "KES", from: 6000, unit: "visit" },
+    startingPrice: { currency: "KES", from: 6000, unit: "visit", label: "for a 1-bedroom home" },
     href: "/services/house-cleaning",
+    audience: "residential",
     keywords: [
       "house cleaning Nakuru",
       "home cleaning Nakuru",
@@ -34,8 +35,9 @@ export const services: ServiceSummary[] = [
     description:
       "Scheduled commercial cleaning for offices, banks and retail spaces, with after-hours options.",
     icon: "Building2",
-    startingPrice: { currency: "KES", from: 6000, unit: "visit" },
+    startingPrice: { currency: "KES", from: 6000, unit: "visit", label: "per visit, small office" },
     href: "/services/office-cleaning",
+    audience: "commercial",
     keywords: [
       "office cleaning Nakuru",
       "commercial cleaning Nakuru",
@@ -57,10 +59,11 @@ export const services: ServiceSummary[] = [
     shortName: "Carpet Cleaning",
     tagline: "Steam and shampoo cleaning that lifts deep stains",
     description:
-      "Hot water extraction and shampoo treatments that remove embedded dirt, odors and allergens.",
+      "Hot water extraction and shampoo treatments that lift embedded dirt and odours from carpets and rugs.",
     icon: "Layers",
-    startingPrice: { currency: "KES", from: 800, unit: "item" },
+    startingPrice: { currency: "KES", from: 800, unit: "item", label: "for a 3 x 5 ft carpet" },
     href: "/services/carpet-cleaning",
+    audience: "residential",
     keywords: [
       "carpet cleaning Nakuru",
       "steam cleaning carpets Nakuru",
@@ -86,6 +89,7 @@ export const services: ServiceSummary[] = [
     icon: "Sofa",
     startingPrice: { currency: "KES", from: 650, unit: "seat" },
     href: "/services/sofa-cleaning",
+    audience: "residential",
     keywords: [
       "sofa cleaning Nakuru",
       "upholstery cleaning Nakuru",
@@ -109,8 +113,9 @@ export const services: ServiceSummary[] = [
     description:
       "Full debris removal, dust extraction and detail cleaning after renovation or new-build handover.",
     icon: "HardHat",
-    startingPrice: { currency: "KES", from: 8000, unit: "visit" },
+    startingPrice: { currency: "KES", from: 8000, unit: "visit", label: "for a small unit or apartment" },
     href: "/services/post-construction-cleaning",
+    audience: "commercial",
     keywords: [
       "post construction cleaning Nakuru",
       "after builders cleaning Nakuru",
@@ -131,10 +136,11 @@ export const services: ServiceSummary[] = [
     shortName: "Mattress Cleaning",
     tagline: "Sanitize and refresh for healthier sleep",
     description:
-      "Deep vacuuming, steam sanitization and stain treatment to remove dust mites, sweat and odor.",
+      "Deep vacuuming, steam sanitisation and stain treatment to help remove dust, sweat and odour.",
     icon: "BedDouble",
-    startingPrice: { currency: "KES", from: 1500, unit: "item" },
+    startingPrice: { currency: "KES", from: 1500, unit: "item", label: "per mattress" },
     href: "/services/mattress-cleaning",
+    audience: "residential",
     keywords: [
       "mattress cleaning Nakuru",
       "mattress sanitization Nakuru",
@@ -153,12 +159,13 @@ export const services: ServiceSummary[] = [
     slug: "pest-control",
     name: "Pest Control & Fumigation",
     shortName: "Pest Control",
-    tagline: "Fast, effective treatment for bed bugs, cockroaches and more",
+    tagline: "Fumigation and pest treatment for homes and businesses",
     description:
-      "Targeted fumigation and pest treatment for bed bugs, cockroaches, termites, ants and rodents, with a free bed bug follow-up visit.",
+      "Fumigation and pest treatment for bed bugs, cockroaches, termites, ants and rodents in homes and commercial premises.",
     icon: "Bug",
-    startingPrice: { currency: "KES", from: 4500, unit: "visit" },
+    startingPrice: { currency: "KES", from: 4500, unit: "visit", label: "for a 1-bedroom home" },
     href: "/services/pest-control",
+    audience: "residential",
     keywords: [
       "pest control Nakuru",
       "fumigation Nakuru",
@@ -175,36 +182,35 @@ export const services: ServiceSummary[] = [
   },
   {
     slug: "airbnb-management",
-    name: "Airbnb Cleaning & Management",
-    shortName: "Airbnb Management",
-    tagline: "Guest-ready turnovers and hands-off hosting",
+    name: "Airbnb Housekeeping & Turnover Cleaning",
+    shortName: "Airbnb Housekeeping",
+    tagline: "Guest-ready turnovers between bookings",
     description:
-      "Fast turnover cleaning between guests, linen and laundry, and an optional full management plan for short-stay hosts in Nakuru.",
+      "Housekeeping and turnover cleaning between guests for short-stay hosts in Nakuru. Cleaning only, not property management.",
     icon: "Building",
-    startingPrice: { currency: "KES", from: 2500, unit: "visit" },
+    startingPrice: { currency: "KES", from: 2500, unit: "visit", label: "per turnover, studio or bedsitter" },
     href: "/services/airbnb-management",
+    audience: "residential",
     keywords: [
       "airbnb cleaning Nakuru",
-      "airbnb management Nakuru",
+      "airbnb housekeeping Nakuru",
       "airbnb turnover cleaning Nakuru",
       "short stay cleaning Nakuru",
       "vacation rental cleaning Nakuru",
-      "airbnb host services Nakuru",
       "serviced apartment cleaning Nakuru",
-      "airbnb property management Kenya",
-      "linen and laundry Nakuru",
     ],
   },
   {
     slug: "restaurant-cleaning",
     name: "Restaurant & Commercial Kitchen Cleaning",
     shortName: "Restaurant Cleaning",
-    tagline: "Hygienic kitchens and dining areas, inspection-ready",
+    tagline: "Kitchen deep cleaning and scheduled cleaning for food businesses",
     description:
       "Kitchen deep cleaning and scheduled cleaning for restaurants, cafes, hotels and shops, with optional pest control bundles.",
     icon: "SprayCan",
-    startingPrice: { currency: "KES", from: 10000, unit: "visit" },
+    startingPrice: { currency: "KES", from: 10000, unit: "visit", label: "for a small kitchen" },
     href: "/services/restaurant-cleaning",
+    audience: "commercial",
     keywords: [
       "restaurant cleaning Nakuru",
       "commercial kitchen cleaning Nakuru",
@@ -214,6 +220,24 @@ export const services: ServiceSummary[] = [
       "shop cleaning Nakuru",
       "food premises cleaning Nakuru",
       "hotel kitchen cleaning Kenya",
+    ],
+  },
+  {
+    slug: "commercial-specialist-cleaning",
+    name: "Commercial Specialist Cleaning",
+    shortName: "Specialist Cleaning",
+    tagline: "Commercial dusting, high-level dusting and window cleaning",
+    description:
+      "Commercial dusting, high-level dusting and window cleaning for offices, shops and other commercial premises, subject to a safety and capability assessment.",
+    icon: "Wind",
+    href: "/services/commercial-specialist-cleaning",
+    audience: "commercial",
+    keywords: [
+      "commercial dusting Nakuru",
+      "high level dusting Nakuru",
+      "commercial window cleaning Nakuru",
+      "specialist cleaning Nakuru",
+      "office window cleaning Nakuru",
     ],
   },
 ];

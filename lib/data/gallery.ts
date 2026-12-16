@@ -12,7 +12,7 @@ export const galleryImages: GalleryImage[] = [
   {
     id: "chair-upholstery-cleaning",
     src: "/images/gallery/chair-upholstery-cleaning.jpeg",
-    alt: "Technician shampooing dining chair upholstery with a Karcher extraction machine",
+    alt: "Technician shampooing dining chair upholstery with an extraction machine",
     category: "results",
     width: 702,
     height: 1600,

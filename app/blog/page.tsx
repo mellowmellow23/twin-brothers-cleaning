@@ -44,6 +44,7 @@ export default function BlogIndexPage() {
       <div className="container-content">
         <Breadcrumbs items={breadcrumbItems} />
         <SectionHeading
+          as="h1"
           eyebrow="Resources"
           title="Cleaning tips and guides"
           description="Practical advice from the Twin Brothers team on keeping homes and workplaces clean between visits."

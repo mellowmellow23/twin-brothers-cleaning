@@ -48,6 +48,7 @@ export default function GalleryPage() {
       <div className="container-content">
         <Breadcrumbs items={breadcrumbItems} />
         <SectionHeading
+          as="h1"
           eyebrow="Recent work"
           title="See the Twin Brothers team at work"
           description="A look at the equipment, the crew, and the results from recent jobs across Nakuru."
@@ -70,7 +71,7 @@ export default function GalleryPage() {
       <section className="container-content">
         <CTABanner
           title="Want results like these?"
-          description="Call, WhatsApp, or send us your details and we'll confirm a price the same day."
+          description="Call, WhatsApp, or send us your details and we'll confirm your quotation before any work begins."
         />
       </section>
     </div>

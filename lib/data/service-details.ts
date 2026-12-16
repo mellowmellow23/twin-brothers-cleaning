@@ -12,15 +12,24 @@ interface DetailExtras {
   faqs: ServiceDetail["faqs"];
   relatedServiceSlugs: string[];
   process?: ServiceDetail["process"];
+  heroAlt?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  problems?: ServiceDetail["problems"];
+  audiences?: ServiceDetail["audiences"];
+  safetyNote?: string;
+  coverageNote?: string;
 }
 
 const detailExtras: Record<string, DetailExtras> = {
   "house-cleaning": {
     heroImage: "/images/team/team-shopfront-2.jpeg",
+    heroAlt:
+      "The Twin Brothers Cleaning team outside their Nakuru office",
     openingHook:
-      "Dust builds up faster than you'd like to admit, the bathroom never quite looks 'done', and finding a full day to deep clean the whole house rarely happens. A trained two-person team can do in a few hours what takes a busy household a full weekend.",
+      "Dust builds up faster than you'd like to admit, the bathroom never quite looks 'done', and finding a full day to deep clean the whole house rarely happens. A team working through a fixed checklist can finish in a few hours what takes a busy household a full weekend.",
     pricingNote:
-      "Pricing depends on the number of bedrooms/bathrooms and whether it's a first-time deep clean or a recurring visit. Full general cleaning is priced by home size: KES 6,000 for a 1-bedroom, KES 9,000 for a 2-bedroom, KES 15,000 for a 3-bedroom and KES 20,000 for a 4-bedroom. Larger homes are quoted on request — we confirm an exact price before any work begins, with no surprise add-ons.",
+      "Starting prices for a full general clean, by home size: KES 6,000 for a 1-bedroom, KES 9,000 for a 2-bedroom, KES 15,000 for a 3-bedroom and KES 20,000 for a 4-bedroom. Larger homes are quoted on request. We confirm the final quotation with you before any work begins, based on the size and condition of the home.",
     benefits: [
       {
         icon: "Sparkles",
@@ -29,16 +38,16 @@ const detailExtras: Record<string, DetailExtras> = {
           "Kitchens, bathrooms, bedrooms and living areas are each cleaned against a fixed checklist, not a rushed once-over.",
       },
       {
-        icon: "Users",
-        title: "The same trained crew",
+        icon: "CheckCircle2",
+        title: "The same standard every visit",
         description:
-          "Uniformed Twin Brothers staff, not a rotating cast of day labourers — so standards stay consistent visit to visit.",
+          "Every visit follows the same checklist, so the standard stays consistent from one clean to the next.",
       },
       {
         icon: "Clock",
         title: "One-off or recurring",
         description:
-          "Book a single deep clean, or set up a weekly, bi-weekly, or monthly schedule and we'll keep the slot reserved.",
+          "Book a single deep clean, or ask about a weekly, bi-weekly or monthly schedule and we'll agree it with you.",
       },
       {
         icon: "ShieldCheck",
@@ -63,17 +72,17 @@ const detailExtras: Record<string, DetailExtras> = {
       {
         question: "How long does a standard house cleaning take?",
         answer:
-          "Most 2–3 bedroom homes take 2–4 hours with a two-person team, depending on condition and whether it's a first-time deep clean.",
+          "Most 2–3 bedroom homes take a few hours, depending on size, condition and whether it's a first-time deep clean. We'll give you an estimate when we quote.",
       },
       {
         question: "Do I need to be home during the clean?",
         answer:
-          "No — many clients provide access and a contact number, and we send photos or a call once the job is complete.",
+          "No — many clients arrange access and leave a contact number, and we confirm by call or message once the job is complete.",
       },
       {
         question: "Can you match a weekly or bi-weekly schedule?",
         answer:
-          "Yes. Tell us your preferred day and frequency and we'll reserve the same crew for every visit where possible.",
+          "Yes. Tell us your preferred day and frequency and we'll agree a schedule. We can't guarantee the same individual on every visit, but the same checklist is followed each time.",
       },
       {
         question: "Do you offer house cleaning across Nakuru Town?",
@@ -91,10 +100,12 @@ const detailExtras: Record<string, DetailExtras> = {
 
   "office-cleaning": {
     heroImage: "/images/team/team-shopfront-1.jpeg",
+    heroAlt:
+      "The Twin Brothers Cleaning team outside their Nakuru shopfront",
     openingHook:
-      "A reception area that looks tired, a washroom that gets complaints, or a cleaning contractor who sends someone different every week — none of it looks good in front of clients or staff. A fixed crew on a fixed schedule fixes all three.",
+      "A reception area that looks tired, a washroom that gets complaints, or a cleaning routine nobody checks — none of it looks good in front of clients or staff. A fixed schedule and a fixed checklist address all three.",
     pricingNote:
-      "Office cleaning is quoted per contract based on floor area, frequency, and scope (daily/weekly/monthly). As a guide, contracts start from around KES 6,000 per visit for a small office (up to roughly 200 sq. m), with larger spaces priced from about KES 35–45 per sq. m — we'll walk the space (or take details over the phone) and confirm an exact price before signing anything.",
+      "Office cleaning for a small office starts from KES 6,000 per visit. Larger offices and recurring daily, weekly or monthly cleaning are quoted once we know the floor area, how often you need us and the scope — by phone or after a short site visit. We confirm the final quotation with you before any work starts.",
     benefits: [
       {
         icon: "Building2",
@@ -110,9 +121,9 @@ const detailExtras: Record<string, DetailExtras> = {
       },
       {
         icon: "Users",
-        title: "Vetted, uniformed staff",
+        title: "Agreed scope and checklist",
         description:
-          "Every crew member is vetted and identifiable, which matters when they're working in your space unsupervised.",
+          "We agree what is cleaned, and how often, before we start, so you know what to expect on every visit.",
       },
       {
         icon: "Timer",
@@ -144,17 +155,22 @@ const detailExtras: Record<string, DetailExtras> = {
       {
         question: "Is a supervisor assigned to larger contracts?",
         answer:
-          "For multi-day or larger commercial contracts, a lead cleaner coordinates the crew and is your point of contact.",
+          "For larger contracts we agree a single point of contact with you and coordinate the team on site.",
       },
       {
         question: "Do you cover offices outside Nakuru Town centre?",
         answer:
-          "Yes — we take on office cleaning contracts across Nakuru Town and the wider Nakuru area, subject to a quick coverage check for further-out sites.",
+          "Yes — we take on office cleaning across Nakuru Town and the surrounding area. Sites further out are subject to a coverage check, and a transport charge may apply.",
+      },
+      {
+        question: "What recurring cleaning schedules are available?",
+        answer:
+          "Daily, weekly or monthly visits, agreed by area and scope — for example reception and washrooms daily, with floors and kitchens weekly. Recurring cleaning keeps the standard steady and is quoted once we know the premises.",
       },
       {
         question: "Can you start with a trial period before signing a full contract?",
         answer:
-          "Yes — many clients start with a single trial clean or a one-month rolling contract before committing to a longer term, so you can judge consistency for yourself.",
+          "Yes — ask us about starting with a single clean so you can judge our standard before agreeing a recurring schedule.",
       },
     ],
     relatedServiceSlugs: ["carpet-cleaning", "post-construction-cleaning", "house-cleaning"],
@@ -162,16 +178,18 @@ const detailExtras: Record<string, DetailExtras> = {
 
   "carpet-cleaning": {
     heroImage: "/images/gallery/chair-upholstery-cleaning.jpeg",
+    heroAlt:
+      "Twin Brothers technician shampooing dining chair upholstery with an extraction machine",
     openingHook:
       "Old coffee stains, a musty smell after the rains, or carpets that just look flat and grey no matter how often they're vacuumed — regular vacuuming only ever lifts surface dust. The dirt and odor sitting deep in the fibres needs actual extraction.",
     pricingNote:
-      "Carpet cleaning is priced by carpet size, in feet: KES 800 for a 3x5, KES 1,000 for a 4x6, KES 1,500 for a 5x6, KES 2,000 for a 5x8, KES 2,500 for a 6x8, KES 2,700 for a 6x9, KES 3,500 for a 7x10, KES 4,000 for an 8x10, KES 5,500 for a 9x12, KES 7,000 for a 10x14, KES 9,000 for a 12x15. Wall-to-wall and larger carpets are priced at about KES 50 per sq. ft once we know the dimensions.",
+      "Carpet cleaning is priced by carpet size, in feet: KES 800 for a 3x5, KES 1,000 for a 4x6, KES 1,500 for a 5x6, KES 2,000 for a 5x8, KES 2,500 for a 6x8, KES 2,700 for a 6x9, KES 3,500 for a 7x10, KES 4,000 for an 8x10, KES 5,500 for a 9x12, KES 7,000 for a 10x14, KES 9,000 for a 12x15. Wall-to-wall and larger carpets are priced at about KES 50 per sq. ft once we know the dimensions. These are starting prices; we confirm the final quotation once we know the carpet size and condition.",
     benefits: [
       {
         icon: "Droplets",
         title: "Hot water extraction",
         description:
-          "Karcher extraction machines lift embedded dirt and shampoo residue that vacuuming alone leaves behind.",
+          "Professional extraction machines lift embedded dirt and shampoo residue that vacuuming alone leaves behind.",
       },
       {
         icon: "Wind",
@@ -183,7 +201,7 @@ const detailExtras: Record<string, DetailExtras> = {
         icon: "Leaf",
         title: "Odor and allergen removal",
         description:
-          "Treatment targets dust mites, pet odor, and trapped allergens, not just visible stains.",
+          "Treatment helps reduce dust, pet odour and trapped allergens, not just visible stains.",
       },
       {
         icon: "ShieldCheck",
@@ -220,12 +238,12 @@ const detailExtras: Record<string, DetailExtras> = {
       {
         question: "Do you offer carpet cleaning throughout Nakuru?",
         answer:
-          "Yes — carpet cleaning is available for homes and offices across Nakuru, using the same hot water extraction equipment for every job.",
+          "Yes — carpet cleaning is available for homes and offices across Nakuru town and the surrounding area.",
       },
       {
         question: "Will the carpet shrink or get damaged from the water?",
         answer:
-          "No — our extraction machines control water volume and suction precisely, which is what separates professional extraction from a DIY carpet shampooer. Fibre type is checked beforehand so the method and product match the carpet.",
+          "Professional extraction controls water volume and suction, which reduces the risk of over-wetting. We check the fibre type first so the method and product suit the carpet.",
       },
     ],
     relatedServiceSlugs: ["sofa-cleaning", "mattress-cleaning", "house-cleaning"],
@@ -233,10 +251,12 @@ const detailExtras: Record<string, DetailExtras> = {
 
   "sofa-cleaning": {
     heroImage: "/images/gallery/sofa-cleaning-outdoor.jpeg",
+    heroAlt:
+      "Twin Brothers team steam-cleaning a full set of sofas and dining chairs on site in Nakuru",
     openingHook:
       "Your sofa can end up looking years older than it is — flattened cushions, a faint smell that never quite airs out, stains from spills or pets that regular vacuuming can't touch. A proper extraction clean brings both the look and the smell back to new.",
     pricingNote:
-      "Sofa and upholstery cleaning is priced per seat, from KES 650 per seat — so a 3-seater sofa is around KES 1,950, while armchairs and dining chair sets are each quoted individually rather than one flat 'living room' price.",
+      "Sofa and upholstery cleaning is KES 650 per seat, so a 3-seater sofa is KES 1,950. Armchairs, dining chairs and other items are quoted once you send us the details. We confirm the final quotation before any work begins.",
     benefits: [
       {
         icon: "Sofa",
@@ -275,7 +295,7 @@ const detailExtras: Record<string, DetailExtras> = {
       {
         question: "Is my sofa priced per seat or as a whole set?",
         answer:
-          "Sofas are priced per seat (from KES 650), so a 3-seater is around KES 1,950. Armchairs and dining chair sets are each quoted individually.",
+          "Sofas are priced per seat at KES 650, so a 3-seater is KES 1,950. Armchairs, dining chairs and other items are quoted once you send us the details.",
       },
       {
         question: "Can you clean leather sofas as well as fabric?",
@@ -290,7 +310,7 @@ const detailExtras: Record<string, DetailExtras> = {
       {
         question: "Do you cover sofa cleaning across Nakuru?",
         answer:
-          "Yes — sofa and upholstery cleaning is available for homes, offices, and Airbnb properties across Nakuru and Nakuru Town.",
+          "Yes — sofa and upholstery cleaning is available for homes, offices and Airbnb properties across Nakuru town and the surrounding area.",
       },
       {
         question: "Can you clean car seats and office chairs too?",
@@ -303,81 +323,156 @@ const detailExtras: Record<string, DetailExtras> = {
 
   "post-construction-cleaning": {
     heroImage: "/images/gallery/patio-floor-scrubbing.jpeg",
+    heroAlt:
+      "Twin Brothers technician using a rotary floor scrubber on an outdoor paved patio",
+    seoTitle: "Post-Construction Cleaning in Nakuru | Twin Brothers",
+    seoDescription:
+      "Professional post-construction cleaning in Nakuru. We help prepare newly built and renovated properties for occupation with detailed cleaning services. Request a quotation.",
     openingHook:
-      "Builders leave behind more than an empty shell — cement dust in every corner, paint spatter on tile, a grout haze that won't mop away, and packaging everywhere. Move-in day (or handover day) shouldn't start with that mess still there.",
+      "Builders leave behind more than an empty shell: cement dust in every corner, paint spatter on tile, a grout haze that won't mop away and packaging everywhere. We help prepare newly built and renovated properties for occupation, with detailed cleaning from the first debris sweep to the final check.",
     pricingNote:
-      "Post-construction cleaning is quoted per property based on size and how much debris/dust needs clearing before the detail pass — prices start from KES 8,000 for a small unit or apartment, while larger houses and commercial sites are quoted per sq. m after a walkthrough. We'll confirm an exact figure after a quick walkthrough or set of photos.",
+      "Post-construction cleaning starts from KES 8,000 for a small unit or apartment. Larger houses and commercial sites are quoted after a walkthrough or a review of photos, because the price depends on the size of the property and how much dust and debris there is. We confirm the final quotation with you before any work is scheduled.",
+    problems: [
+      {
+        title: "Fine cement and plaster dust",
+        description:
+          "It settles on every surface, inside fittings and in air vents, and spreads again when it is disturbed.",
+      },
+      {
+        title: "Paint, cement and grout splashes",
+        description:
+          "Splashes on tile, glass and fixtures, and grout haze on floors, need the right method, not just a mop.",
+      },
+      {
+        title: "Packaging, offcuts and loose debris",
+        description:
+          "Debris has to be cleared before detailed cleaning can start, or it is walked back across cleaned floors.",
+      },
+      {
+        title: "Dust in hidden places",
+        description:
+          "Window tracks, skirting, light fittings and cabinet interiors are the spots a quick wipe-down misses.",
+      },
+    ],
+    audiences: [
+      "Building contractors",
+      "Property developers",
+      "Architects",
+      "Renovation companies",
+      "Property owners",
+      "Property managers",
+    ],
     benefits: [
       {
         icon: "HardHat",
-        title: "Full debris and dust removal",
+        title: "Debris and dust removal first",
         description:
-          "Construction dust, offcuts, packaging, and paint spatter are cleared before detail cleaning begins.",
+          "Offcuts, packaging and construction dust are cleared before the detail cleaning begins.",
       },
       {
         icon: "Sparkles",
-        title: "Move-in ready detail pass",
+        title: "Detailed finish",
         description:
-          "Skirting, light fittings, window tracks, and cabinet interiors are cleaned — not just floors and surfaces.",
+          "Skirting, light fittings, window tracks and cabinet interiors are cleaned, not just floors and open surfaces.",
       },
       {
         icon: "Wind",
-        title: "Rotary floor scrubbing",
+        title: "Floor scrubbing",
         description:
-          "Rotary scrubbers lift cement residue and grout haze from tile and stone that mopping can't remove.",
+          "Rotary scrubbers help lift cement residue and grout haze from tile and stone that mopping can't remove.",
       },
       {
         icon: "Timer",
-        title: "Fast turnaround before handover",
+        title: "Planned around your handover",
         description:
-          "We work to developer and contractor handover deadlines, with weekend and short-notice slots available.",
+          "Tell us your handover or move-in date when you request a quotation, and ask about weekend or short-notice availability.",
       },
     ],
     included: [
-      "Debris, packaging, and offcut removal",
-      "Dust extraction from all surfaces, vents, and fittings",
-      "Rotary scrubbing of tile, stone, and concrete floors",
-      "Window and window track cleaning",
-      "Cabinet, wardrobe, and drawer interior wipe-down",
-      "Final detail pass ahead of handover or move-in",
+      "Debris, packaging and offcut removal",
+      "Dust removal from surfaces, vents and fittings",
+      "Rotary scrubbing of tile, stone and concrete floors",
+      "Interior window glass and window tracks",
+      "Cabinet, wardrobe and drawer interior wipe-down",
+      "Final detail check before handover or move-in",
     ],
-    notIncluded: ["Structural repair or snagging work", "Paint touch-ups"],
+    notIncluded: [
+      "Structural repair, snagging or paint touch-ups",
+      "Window cleaning at height, unless it has been assessed and approved for safety first",
+    ],
+    safetyNote:
+      "Work at height is not carried out as a routine add-on. If your site needs it, we assess access, equipment and safety arrangements first, and we will tell you if it is not something we can do.",
+    coverageNote:
+      "Based on Moses Mudavadi Road, we serve Nakuru town and the surrounding neighbourhoods. For sites outside Nakuru town, tell us the exact location when you request a quotation. A transport charge may apply and will be included in the quotation.",
+    process: [
+      {
+        step: 1,
+        title: "Send the details",
+        description:
+          "Tell us the site location, the size of the property, what stage the work is at and your handover date. Photos help.",
+      },
+      {
+        step: 2,
+        title: "Walkthrough or photo review",
+        description:
+          "We assess the amount of dust and debris, either on site or from your photos, and confirm the scope.",
+      },
+      {
+        step: 3,
+        title: "Quotation",
+        description:
+          "We confirm the final quotation, including any transport charge, before the work is scheduled.",
+      },
+      {
+        step: 4,
+        title: "Clean and final check",
+        description:
+          "Debris is cleared first, then dust removal and detail cleaning. We go through the finished work with you or your site manager.",
+      },
+    ],
     faqs: [
       {
         question: "When should post-construction cleaning happen?",
         answer:
-          "Ideally after all trades have finished (painting, electrical, flooring) and before furniture or move-in, to avoid re-contaminating cleaned surfaces.",
+          "Ideally after all trades have finished (painting, electrical, flooring) and before furniture or move-in, so cleaned surfaces aren't dirtied again.",
       },
       {
         question: "Can you handle heavy dust and debris, not just surface cleaning?",
         answer:
-          "Yes — this service is built around dust extraction and debris removal first, with detail cleaning following once the space is clear.",
+          "Yes — the service starts with debris and dust removal, with detail cleaning following once the space is clear.",
       },
       {
-        question: "Do you work directly with contractors or site managers?",
+        question: "Do you work with contractors, developers and site managers?",
         answer:
-          "Yes, we regularly coordinate handover timing directly with contractors, site managers, or property developers.",
+          "Yes. Tell us your handover date and we'll coordinate timing with you or your site manager as part of the quotation.",
       },
       {
-        question: "Do you handle post-construction cleaning outside Nakuru Town?",
+        question: "Do you clean sites outside Nakuru town?",
         answer:
-          "Yes — we cover new developments and renovations across Nakuru, not just the town centre. Confirm your site location and we'll advise on timing.",
+          "Tell us the exact location when you request a quotation. Sites outside Nakuru town may attract a transport charge, which is confirmed in the quotation.",
       },
       {
-        question: "How many people and how long does a job like this take?",
+        question: "How long does a job take and how many people are needed?",
         answer:
-          "It depends on size, but a standard house or apartment usually takes a team of 3–4 cleaners a full day. Larger developments are scoped and quoted with a specific timeline before we start.",
+          "It depends on the size of the property and the amount of dust and debris. We confirm the timing and team size in your quotation.",
+      },
+      {
+        question: "Do you clean windows after construction?",
+        answer:
+          "Interior glass and window tracks are included. Window cleaning at height is only done after we have assessed access, equipment and safety arrangements for the site.",
       },
     ],
-    relatedServiceSlugs: ["office-cleaning", "pest-control", "house-cleaning"],
+    relatedServiceSlugs: ["office-cleaning", "commercial-specialist-cleaning", "pest-control"],
   },
 
   "mattress-cleaning": {
     heroImage: "/images/gallery/chair-upholstery-cleaning.jpeg",
+    heroAlt:
+      "Twin Brothers technician shampooing upholstery with an extraction machine",
     openingHook:
       "A mattress absorbs years of sweat, dust, and skin cells that no bedsheet can fully block — and it's exactly the kind of buildup that triggers allergies or just makes a room smell 'off' without anyone knowing why. Deep vacuuming and steam sanitization deals with what's actually inside it.",
     pricingNote:
-      "Mattress cleaning is priced per mattress, from KES 1,500 each, with larger king-size mattresses quoted individually based on size, so multi-bedroom homes get one clear combined price.",
+      "Mattress cleaning is KES 1,500 per mattress. For several mattresses, or unusually large or heavily soiled ones, we confirm one clear quotation before work begins.",
     benefits: [
       {
         icon: "BedDouble",
@@ -389,7 +484,7 @@ const detailExtras: Record<string, DetailExtras> = {
         icon: "Droplets",
         title: "Steam sanitization",
         description:
-          "High-temperature steam kills dust mites and bacteria without saturating the mattress core.",
+          "High-temperature steam helps sanitise the mattress surface without saturating the core.",
       },
       {
         icon: "Leaf",
@@ -401,7 +496,7 @@ const detailExtras: Record<string, DetailExtras> = {
         icon: "ShieldCheck",
         title: "Healthier sleep environment",
         description:
-          "Reducing allergens and dust mites can meaningfully help households with allergies or asthma.",
+          "Removing built-up dust and debris helps keep the sleeping area cleaner.",
       },
     ],
     included: [
@@ -425,17 +520,17 @@ const detailExtras: Record<string, DetailExtras> = {
       {
         question: "Do you charge per mattress or per bedroom?",
         answer:
-          "Pricing starts from KES 1,500 per mattress, with larger sizes such as king-size quoted individually based on size.",
+          "Mattress cleaning is KES 1,500 per mattress. For several mattresses, or unusually large or heavily soiled ones, we confirm the quotation before work begins.",
       },
       {
         question: "Is mattress cleaning available across Nakuru?",
         answer:
-          "Yes — mattress cleaning is available for homes, hostels, and short-stay properties across Nakuru and Nakuru Town.",
+          "Yes — mattress cleaning is available for homes, hostels and short-stay properties across Nakuru town and the surrounding area.",
       },
       {
         question: "Can this help with dust mite allergies?",
         answer:
-          "Deep vacuuming and steam treatment significantly reduce the dust mites and allergens living in a mattress, which many clients with allergies or asthma notice within the first few nights after a clean.",
+          "Deep vacuuming and steam treatment help reduce the dust and dust mites in a mattress. It is a cleaning service, not a medical treatment — if you have asthma or severe allergies, follow your doctor's advice.",
       },
     ],
     relatedServiceSlugs: ["sofa-cleaning", "carpet-cleaning", "house-cleaning"],
@@ -443,73 +538,81 @@ const detailExtras: Record<string, DetailExtras> = {
 
   "pest-control": {
     heroImage: "/images/team/team-shopfront-2.jpeg",
+    heroAlt: "The Twin Brothers Cleaning & Pest Control Services team outside their Nakuru office",
     openingHook:
-      "One bed bug bite or a cockroach sighting at night is usually all it takes to realize you have a real infestation, not just a one-off. Waiting rarely makes it better — bed bugs and cockroaches breed fast, and early treatment is always cheaper and faster than a delayed one.",
+      "One bed bug bite or a cockroach sighting at night is usually enough to tell you it is more than a one-off. Bed bugs and cockroaches breed quickly, so acting early usually makes treatment simpler. We treat homes, Airbnb units and commercial premises.",
     pricingNote:
-      "Pest control is quoted per visit based on the pest, the size of the space, and severity — fumigation is priced by home size: KES 4,500 for a 1-bedroom, KES 6,000 for a 2-bedroom and KES 7,500 for a 3-bedroom. Commercial and general spaces are about KES 25 per sq. m, and specialised pests (termites, snakes or heavy infestations) run KES 8,000–15,000. Bed bug treatment includes a follow-up visit roughly two weeks later in the quoted price, since a single round rarely catches every egg.",
+      "Fumigation for homes is priced by size: KES 4,500 for a 1-bedroom, KES 6,000 for a 2-bedroom and KES 7,500 for a 3-bedroom. Commercial and general spaces are KES 25 per sq. m. Termites, snakes and heavy infestations start from KES 8,000. These are starting prices; we confirm the final quotation after hearing the details or inspecting the property.",
     benefits: [
       {
         icon: "Bug",
-        title: "Covers the common Nakuru pests",
+        title: "Common household and commercial pests",
         description:
-          "Bed bugs, cockroaches, termites, ants, and rodents — treated with the right method for each, not one generic spray.",
+          "Bed bugs, cockroaches, termites, ants and rodents, treated with a method suited to each pest.",
+      },
+      {
+        icon: "Building",
+        title: "Homes and commercial premises",
+        description:
+          "Residential treatment, and fumigation for offices, restaurants and other commercial spaces.",
       },
       {
         icon: "ShieldCheck",
-        title: "Eco-friendly, family-safe products",
+        title: "Clear preparation advice",
         description:
-          "Approved, low-toxicity insecticides that are effective on pests while safe around children, pets, and food areas once dry.",
+          "We explain how to prepare the property and how long to stay out of treated areas.",
       },
       {
         icon: "SprayCan",
-        title: "Free follow-up for bed bugs",
+        title: "Cleaning and pest control together",
         description:
-          "Bed bug treatments include a second visit roughly two weeks later to catch newly hatched eggs the first round couldn't reach.",
-      },
-      {
-        icon: "Timer",
-        title: "Fast response",
-        description:
-          "Most fumigation jobs in Nakuru Town and surrounding areas are scheduled within 24–48 hours of your call.",
+          "Combine fumigation with a deep clean, for example before guests arrive or after a build.",
       },
     ],
     included: [
-      "Pre-treatment inspection to identify pest type and entry points",
-      "Fumigation or targeted treatment of affected rooms",
-      "Advice on preparation (clearing surfaces, food storage) before treatment",
-      "Safe-to-return guidance once treatment has dried/settled",
-      "Follow-up visit for bed bug treatments (approx. 2 weeks later)",
-      "Basic prevention advice to reduce reinfestation",
+      "Discussion or inspection to identify the pest and where it is getting in",
+      "Fumigation or targeted treatment of the affected areas",
+      "Advice on preparation (clearing surfaces, covering or storing food) before treatment",
+      "Guidance on when it is safe to re-enter and use the treated areas",
+      "Advice on whether a follow-up visit is needed, which is common with bed bugs",
+      "Basic prevention advice to reduce re-infestation",
     ],
     notIncluded: [
       "Structural pest damage repair (e.g. termite-damaged timber)",
-      "Wildlife/large animal removal",
+      "Wildlife or large animal removal",
     ],
+    safetyNote:
+      "Fumigation is carried out subject to the regulatory and personnel requirements that apply to the treatment and the premises. We confirm the method, the precautions and the re-entry time with you before work begins.",
     faqs: [
       {
-        question: "Do you offer fumigation and pest control in Nakuru Town?",
+        question: "Do you offer fumigation and pest control in Nakuru town?",
         answer:
-          "Yes — pest control and fumigation is available across Nakuru Town and the surrounding areas we serve, for both homes and businesses.",
+          "Yes — pest control and fumigation are available in Nakuru town and the surrounding area for both homes and businesses. For locations further out, tell us where the property is; a transport charge may apply.",
       },
       {
-        question: "Is the fumigation safe for children and pets?",
+        question: "Is fumigation safe for children and pets?",
         answer:
-          "We use approved, eco-friendly products and will advise on how long to keep children and pets out of treated rooms until it's fully safe.",
+          "Treated areas must be kept clear of children, pets and food until it is safe to return. We confirm the method used and how long to stay out of the treated rooms, and you should follow that guidance.",
       },
       {
         question: "How many visits does bed bug treatment take?",
         answer:
-          "Typically two: an initial treatment to kill active bed bugs, then a follow-up about two weeks later to treat any eggs that have since hatched.",
+          "Bed bug infestations often need more than one treatment. We advise whether a follow-up visit is needed and confirm what it costs when we quote.",
       },
       {
         question: "Do I need to move out during treatment?",
         answer:
-          "Usually not — most treatments only require a few hours away from the treated rooms while the product settles, not a full day or overnight stay.",
+          "It depends on the pest and the treatment. We tell you before we start whether you need to leave the property and for how long.",
       },
       {
-        question: "How quickly can you come out after I call?",
+        question: "Do you treat commercial premises?",
         answer:
-          "Most fumigation jobs in and around Nakuru Town are scheduled within 24–48 hours of your call, sooner if the infestation is urgent (e.g. active bed bugs before guests arrive).",
+          "Yes — offices, restaurants and other commercial spaces, subject to the requirements that apply to the premises. Tell us about the property when you request a quotation.",
+      },
+      {
+        question: "How do I book?",
+        answer:
+          "Call or WhatsApp us, describe the pest and the property, and we'll agree a date. Tell us if it is urgent.",
       },
     ],
     process: [
@@ -517,72 +620,73 @@ const detailExtras: Record<string, DetailExtras> = {
         step: 1,
         title: "Get in touch",
         description:
-          "Call, WhatsApp, or fill in the contact form describing the pest problem and the space involved.",
+          "Call, WhatsApp or fill in the contact form describing the pest problem and the space involved.",
       },
       {
         step: 2,
-        title: "Inspection & quote",
+        title: "Inspection and quotation",
         description:
-          "We identify the pest and entry points on-site or by description, then confirm scope and price before treatment.",
+          "We identify the pest and entry points on site or from your description, then confirm scope and price before treatment.",
       },
       {
         step: 3,
         title: "Treatment",
         description:
-          "Our team fumigates or treats the affected areas using the right method for that pest.",
+          "Our team fumigates or treats the affected areas using the method suited to that pest.",
       },
       {
         step: 4,
-        title: "Follow-up",
+        title: "Re-entry and follow-up advice",
         description:
-          "For bed bugs, a second visit around two weeks later catches anything that's since hatched.",
+          "We tell you when it is safe to return and whether a repeat visit is needed, as is common with bed bugs.",
       },
     ],
-    relatedServiceSlugs: ["house-cleaning", "office-cleaning", "post-construction-cleaning"],
+    relatedServiceSlugs: ["house-cleaning", "office-cleaning", "airbnb-management"],
   },
 
   "airbnb-management": {
     heroImage: "/images/team/team-shopfront-2.jpeg",
+    heroAlt: "The Twin Brothers Cleaning & Pest Control Services team outside their Nakuru office",
     openingHook:
-      "Between a 10am check-out and a 2pm check-in, your unit has to go from lived-in to hotel-ready, and one missed hair or a creased bed can cost you a review. A consistent crew that knows your unit's checklist takes that off your plate, whether you want just the cleaning or the whole listing looked after.",
+      "Between a 10am check-out and a 2pm check-in, a unit has to go from lived-in to guest-ready, and one missed hair or a creased bed can cost you a review. A turnover clean done to a fixed checklist takes that job off your plate. We provide housekeeping and turnover cleaning, not property management.",
     pricingNote:
-      "Turnover cleaning is priced per booking by unit size: KES 2,500 for a studio or bedsitter, KES 3,500 for a 1-bedroom, KES 4,500 for a 2-bedroom and KES 6,000 for a 3-bedroom. Larger units are quoted on request. Linen and laundry is KES 600 per set, and a deep clean is about 1.5 times the turnover rate. Full management is 15% of booking revenue, with cleaning billed separately at the rates above so you can see exactly what you pay.",
+      "Turnover cleaning is priced per booking by unit size: KES 2,500 for a studio or bedsitter, KES 3,500 for a 1-bedroom, KES 4,500 for a 2-bedroom and KES 6,000 for a 3-bedroom. Larger units are quoted on request. These are starting prices; we confirm the final quotation once we know the unit size and condition.",
     benefits: [
       {
         icon: "Timer",
-        title: "Same-day turnovers",
+        title: "Turnovers around your bookings",
         description:
-          "We schedule around your check-out and check-in times so back-to-back bookings are handled without gaps.",
+          "Tell us your check-out and check-in times and we schedule the clean to fit the gap between guests.",
       },
       {
         icon: "Sparkles",
-        title: "Hotel-style finish",
+        title: "Guest-ready finish",
         description:
-          "Beds made with fresh linen, bathrooms descaled and sanitised, and floors finished to a fixed checklist every time.",
-      },
-      {
-        icon: "Users",
-        title: "A crew that knows your unit",
-        description:
-          "The same trained, uniformed team returns to your property, so standards and key handovers stay consistent.",
+          "Beds made with your linen, bathrooms sanitised and floors finished to the same checklist each time.",
       },
       {
         icon: "MessageCircle",
-        title: "Updates after every clean",
+        title: "Told when it's ready",
         description:
-          "We send photos once the unit is guest-ready and flag anything damaged or missing before your next guest arrives.",
+          "We let you know when the unit is guest-ready and tell you about anything damaged or missing that we notice.",
+      },
+      {
+        icon: "Bug",
+        title: "Pest control when needed",
+        description:
+          "If a unit has bed bugs, cockroaches or other pests, we can also arrange fumigation.",
       },
     ],
     included: [
       "Full clean of kitchen, bathrooms, bedrooms and living areas",
-      "Bed making with fresh linen",
+      "Bed making with the linen you provide",
       "Bathroom sanitising and restocking of guest toiletries (supplied by you)",
       "Rubbish removal, floors vacuumed and mopped",
-      "Photo update once the unit is guest-ready",
-      "Optional linen and laundry service, per set",
-      "Optional full management: listing set-up, guest messaging, check-in coordination, cleaning scheduling and a monthly statement",
+      "Report of anything damaged or missing that we notice",
     ],
     notIncluded: [
+      "Listing management, bookings, pricing or guest communication",
+      "Check-in or key handover services",
       "Major repairs and maintenance (we report issues to you)",
       "Guest consumables such as toiletries and coffee, unless agreed",
     ],
@@ -590,27 +694,22 @@ const detailExtras: Record<string, DetailExtras> = {
       {
         question: "How much does Airbnb turnover cleaning cost?",
         answer:
-          "It depends on unit size: KES 2,500 for a studio or bedsitter, KES 3,500 for a 1-bedroom, KES 4,500 for a 2-bedroom and KES 6,000 for a 3-bedroom. Deep cleans are about 1.5 times that rate.",
+          "It depends on unit size: KES 2,500 for a studio or bedsitter, KES 3,500 for a 1-bedroom, KES 4,500 for a 2-bedroom and KES 6,000 for a 3-bedroom. We confirm the final quotation once we know the unit.",
       },
       {
-        question: "Do you handle linen and laundry?",
+        question: "Do you manage my Airbnb listing or guests?",
         answer:
-          "Yes. We can change beds with your own linen, or wash and return sets for KES 600 per set.",
-      },
-      {
-        question: "What does full Airbnb management cost?",
-        answer:
-          "Full management is 15% of booking revenue. Cleaning is billed separately at the turnover rates, so you always see exactly what the cleaning costs.",
+          "No. We provide housekeeping and turnover cleaning only. We don't manage listings, bookings, pricing or guest communication.",
       },
       {
         question: "Can you clean between same-day bookings?",
         answer:
-          "Yes. Tell us the check-out and check-in times and we'll schedule a crew to fit the window. Larger units may need a longer gap, which we'll confirm up front.",
+          "Yes. Tell us the check-out and check-in times and we'll schedule the clean to fit the window. Larger units may need a longer gap, which we'll confirm up front.",
       },
       {
         question: "Which areas do you cover?",
         answer:
-          "We serve Nakuru town and the surrounding neighbourhoods. Check our locations page or call us if you're unsure your property is covered.",
+          "We serve Nakuru town and the surrounding neighbourhoods. For units further out, tell us the location; a transport charge may apply.",
       },
     ],
     relatedServiceSlugs: ["house-cleaning", "mattress-cleaning", "pest-control"],
@@ -618,10 +717,12 @@ const detailExtras: Record<string, DetailExtras> = {
 
   "restaurant-cleaning": {
     heroImage: "/images/team/team-shopfront-1.jpeg",
+    heroAlt:
+      "The Twin Brothers Cleaning team outside their Nakuru shopfront",
     openingHook:
-      "A greasy cooker, grime behind the fridges and a dirty back-of-house don't just risk a failed inspection, they attract pests and put customers off. Twin Brothers deep-cleans kitchens and dining areas on a schedule that works around your service, and can pair it with fumigation.",
+      "A greasy cooker, grime behind the fridges and a dirty back-of-house put customers off and can attract pests. Twin Brothers deep-cleans kitchens and dining areas on a schedule that works around your service, and can pair it with fumigation.",
     pricingNote:
-      "Kitchen deep cleans are KES 10,000 for a small kitchen and KES 15,000 for a restaurant kitchen. Hotel and large kitchens are quoted after a site visit. Monthly contracts (scheduled cleaning plus a weekly deep clean) are quoted to suit your premises, so contact us for a price. Shops and retail units start from KES 4,000 per visit.",
+      "Kitchen deep cleans are KES 10,000 for a small kitchen and KES 15,000 for a restaurant kitchen. Hotel and large kitchens are quoted after a site visit. Monthly contracts (scheduled cleaning plus a weekly deep clean) are quoted to suit your premises, so contact us for a price. Shops and other premises are quoted once we know the size and scope. We confirm the final quotation before any work begins.",
     benefits: [
       {
         icon: "Clock",
@@ -639,7 +740,7 @@ const detailExtras: Record<string, DetailExtras> = {
         icon: "Bug",
         title: "Pest control bundle",
         description:
-          "Pair cleaning with fumigation to keep cockroaches and rodents out, which also supports health inspections.",
+          "Pair cleaning with fumigation to help keep cockroaches and rodents out of food premises.",
       },
       {
         icon: "Users",
@@ -665,7 +766,7 @@ const detailExtras: Record<string, DetailExtras> = {
       {
         question: "Can you clean after closing time?",
         answer:
-          "Yes. We regularly schedule night and early-morning cleans so your kitchen is ready when you open.",
+          "Yes. We can schedule night, early-morning or closed-day cleans so your kitchen is ready when you open.",
       },
       {
         question: "How much does restaurant cleaning cost?",
@@ -680,7 +781,7 @@ const detailExtras: Record<string, DetailExtras> = {
       {
         question: "Do you clean shops, hotels and offices too?",
         answer:
-          "Yes. Shops and retail units start from KES 4,000 per visit, and we quote hotels, schools and clinics after a site visit.",
+          "Yes. Shops, hotels and offices are quoted once we know the size and scope of the premises, after a phone call or site visit.",
       },
       {
         question: "Can you combine cleaning with pest control?",
@@ -689,6 +790,89 @@ const detailExtras: Record<string, DetailExtras> = {
       },
     ],
     relatedServiceSlugs: ["office-cleaning", "pest-control", "post-construction-cleaning"],
+  },
+
+  "commercial-specialist-cleaning": {
+    heroImage: "/images/team/team-shopfront-1.jpeg",
+    heroAlt: "The Twin Brothers Cleaning & Pest Control Services team outside their Nakuru shopfront",
+    seoTitle: "Commercial Dusting & Window Cleaning Nakuru | Twin Brothers",
+    seoDescription:
+      "Commercial dusting, high-level dusting and window cleaning for Nakuru offices, shops and commercial premises. Work at height is subject to safety assessment. Request a quotation.",
+    openingHook:
+      "Dust settles on ceiling fittings, shelving tops, ledges and window frames long before it shows on the floor. Commercial dusting, high-level dusting and window cleaning keep offices, shops and other commercial premises looking cared for. Any work at height is only done after a safety and capability assessment.",
+    pricingNote:
+      "Specialist work is quoted after we understand the premises, the access and height involved, and the scope. We don't publish a standard price because every site is different. Send us the details or photos and we'll confirm a quotation before any work is scheduled.",
+    audiences: [
+      "Offices",
+      "Shops and retail units",
+      "Hotels and hospitality properties",
+      "Property managers",
+      "Contractors and developers preparing a handover",
+    ],
+    benefits: [
+      {
+        icon: "Wind",
+        title: "Commercial dusting",
+        description:
+          "Shelving, ledges, fittings and fixtures dusted as a defined task, on its own or alongside office cleaning.",
+      },
+      {
+        icon: "Building2",
+        title: "High-level dusting",
+        description:
+          "Upper surfaces and fittings above normal reach, where they can be reached safely. Assessed before we quote.",
+      },
+      {
+        icon: "Sparkles",
+        title: "Commercial window cleaning",
+        description:
+          "Window glass and frames for commercial premises, where they can be reached safely.",
+      },
+      {
+        icon: "ShieldCheck",
+        title: "Assessed before any quotation",
+        description:
+          "We check access, equipment and safety arrangements first, and tell you if a job is not something we can do.",
+      },
+    ],
+    included: [
+      "Dusting of shelving, ledges, fittings and fixtures",
+      "High-level dusting of upper surfaces and fittings where safe access is possible",
+      "Window glass and frame cleaning where safe access is possible",
+      "Site assessment and quotation before any work is scheduled",
+    ],
+    notIncluded: [
+      "Work at height at any site where safe access, suitable equipment and approval cannot be confirmed",
+      "Facade, rope-access or high-rise window cleaning",
+      "Industrial or hazardous-material cleaning",
+    ],
+    safetyNote:
+      "Work at height is not offered as an unrestricted service. Every job is assessed first for access, equipment, safety arrangements and operational approval. If a site does not meet that standard, we will decline the work or tell you it is not something we can do.",
+    coverageNote:
+      "Based on Moses Mudavadi Road, we serve Nakuru town and the surrounding neighbourhoods. For sites outside Nakuru town, tell us the exact location when you request a quotation. A transport charge may apply and will be included in the quotation.",
+    faqs: [
+      {
+        question: "Do you clean windows at height?",
+        answer:
+          "Only after assessment. We check access, equipment and safety arrangements first, and we decline or advise against jobs that cannot be done safely.",
+      },
+      {
+        question: "Can I book dusting without window cleaning?",
+        answer:
+          "Yes. Commercial dusting, high-level dusting and window cleaning can be quoted separately or together.",
+      },
+      {
+        question: "How do I get a price?",
+        answer:
+          "Send us the location, what needs cleaning and, if you can, photos showing the heights and access. We confirm a quotation before any work is scheduled.",
+      },
+      {
+        question: "Can this be part of regular office cleaning?",
+        answer:
+          "Dusting can be added to a recurring office cleaning schedule. Ask us when you request a quotation.",
+      },
+    ],
+    relatedServiceSlugs: ["office-cleaning", "post-construction-cleaning", "restaurant-cleaning"],
   },
 };
 
@@ -706,6 +890,13 @@ export const serviceDetails: Record<string, ServiceDetail> = Object.fromEntries(
       process: extras.process ?? cleaningProcess,
       faqs: extras.faqs,
       relatedServiceSlugs: extras.relatedServiceSlugs,
+      heroAlt: extras.heroAlt,
+      seoTitle: extras.seoTitle,
+      seoDescription: extras.seoDescription,
+      problems: extras.problems,
+      audiences: extras.audiences,
+      safetyNote: extras.safetyNote,
+      coverageNote: extras.coverageNote,
     };
     return [service.slug, detail];
   })

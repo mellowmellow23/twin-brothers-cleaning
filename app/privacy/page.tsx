@@ -19,7 +19,7 @@ const breadcrumbItems = [
 ];
 
 const email = contactChannels.find((c) => c.type === "email");
-const lastUpdated = "July 24, 2026";
+const lastUpdated = "December 15, 2026";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -38,6 +38,7 @@ export default function PrivacyPolicyPage() {
       <div className="container-content">
         <Breadcrumbs items={breadcrumbItems} />
         <SectionHeading
+          as="h1"
           eyebrow="Legal"
           title="Privacy Policy"
           description={`Last updated ${lastUpdated}.`}
@@ -61,14 +62,22 @@ export default function PrivacyPolicyPage() {
             <ul className="mt-3 flex flex-col gap-2">
               <li>
                 <strong className="text-[var(--color-ink)]">Contact form submissions</strong> —
-                name, phone number, email address (optional), the service requested, and any
-                message you provide.
+                name, phone number, email address (optional), the service requested, whether the
+                enquiry is for a home or a business, your area or location, and any message you
+                provide.
               </li>
               <li>
                 <strong className="text-[var(--color-ink)]">Basic usage data</strong> — standard
                 web server logs such as pages visited, browser type, and approximate location,
                 collected automatically by our hosting provider.
               </li>
+              {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ? (
+                <li>
+                  <strong className="text-[var(--color-ink)]">Website analytics</strong> — we use
+                  Google Analytics to count visits and to see how many people tap the call and
+                  WhatsApp buttons or send the quotation form. This helps us improve the site.
+                </li>
+              ) : null}
             </ul>
           </section>
 

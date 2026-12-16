@@ -1,6 +1,10 @@
 import { siteConfig, contactChannels, businessHours, googleBusinessProfile, socialLinks } from "@/lib/data/site";
+import { services } from "@/lib/data/services";
 
-const phone = contactChannels.find((c) => c.type === "phone")?.value;
+/** Local number in international (E.164) format, e.g. "0723 358 456" -> "+254723358456". */
+const phone = contactChannels
+  .find((c) => c.type === "phone")
+  ?.href.replace(/^tel:/, "");
 const address = contactChannels.find((c) => c.type === "address")?.value;
 
 /** Base Organization node — referenced via @id from other schema types. */
@@ -20,6 +24,15 @@ export function organizationSchema() {
   };
 }
 
+/** "8:00 AM" -> "08:00", "5:00 PM" -> "17:00" (schema.org expects 24-hour times). */
+function to24Hour(value: string | undefined): string {
+  const match = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec((value ?? "").trim());
+  if (!match) return value ?? "";
+  let hours = Number(match[1]) % 12;
+  if (match[3]!.toUpperCase() === "PM") hours += 12;
+  return `${String(hours).padStart(2, "0")}:${match[2]}`;
+}
+
 const DAY_MAP: Record<string, string[]> = {
   "Monday – Friday": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
   Saturday: ["Saturday"],
@@ -36,8 +49,8 @@ export function localBusinessSchema() {
     .map((entry) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: DAY_MAP[entry.day],
-      opens: entry.hours.split(" – ")[0],
-      closes: entry.hours.split(" – ")[1],
+      opens: to24Hour(entry.hours.split(" – ")[0]),
+      closes: to24Hour(entry.hours.split(" – ")[1]),
     }));
 
   return {
@@ -47,7 +60,6 @@ export function localBusinessSchema() {
     image: `${siteConfig.url}/og/default.jpg`,
     url: siteConfig.url,
     telephone: phone,
-    priceRange: "KES 650 – KES 100,000",
     address: {
       "@type": "PostalAddress",
       streetAddress: address,
@@ -64,82 +76,21 @@ export function localBusinessSchema() {
       name: "Nakuru",
     },
     openingHoursSpecification: openingHours,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: googleBusinessProfile.rating,
-      reviewCount: googleBusinessProfile.ratingCount,
-      bestRating: 5,
-      worstRating: 1,
-    },
     sameAs: [googleBusinessProfile.mapsUrl],
     parentOrganization: { "@id": `${siteConfig.url}/#organization` },
-    // NEW: Explicit service types — critical for Google to classify you as a cleaning service
-    serviceType: [
-      "House Cleaning",
-      "Office Cleaning",
-      "Carpet Cleaning",
-      "Sofa Cleaning",
-      "Upholstery Cleaning",
-      "Mattress Cleaning",
-      "Post-Construction Cleaning",
-      "Deep Cleaning",
-      "Window Cleaning",
-      "Move-Out Cleaning",
-      "Pest Control",
-    ],
+    serviceType: services.map((service) => service.name),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Cleaning Services",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "House Cleaning",
-            description: "Regular or one-off residential cleaning with vetted, uniformed teams.",
-          },
+      name: "Cleaning and pest control services",
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.name,
+          description: service.description,
+          url: `${siteConfig.url}${service.href}`,
         },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Office Cleaning",
-            description: "Scheduled commercial cleaning for offices, banks and retail spaces.",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Carpet Cleaning",
-            description: "Hot water extraction and shampoo treatments for carpets and rugs.",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Sofa & Upholstery Cleaning",
-            description: "Fabric-safe shampooing and leather conditioning for furniture.",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Mattress Cleaning",
-            description: "Deep vacuuming, steam sanitization and stain treatment for mattresses.",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Post-Construction Cleaning",
-            description: "Full debris removal and detail cleaning after renovation or new-build.",
-          },
-        },
-      ],
+      })),
     },
   };
 }

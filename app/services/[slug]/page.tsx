@@ -20,6 +20,8 @@ import { serviceDetails } from "@/lib/data/service-details";
 import { getTestimonialsForService } from "@/lib/data/testimonials";
 import { locations } from "@/lib/data/locations";
 import { formatPriceRange } from "@/lib/utils/format";
+import { whatsappHref } from "@/lib/utils/whatsapp";
+import { contactChannels } from "@/lib/data/site";
 import { createMetadata } from "@/lib/metadata";
 import {
   pageGraphSchema,
@@ -27,9 +29,9 @@ import {
   breadcrumbSchema,
   serviceSchema,
   faqSchema,
-  reviewSchema,
-  aggregateRatingSchema,
 } from "@/lib/schema";
+
+const phoneDisplay = contactChannels.find((channel) => channel.type === "phone")?.value ?? "";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -49,12 +51,14 @@ export async function generateMetadata({
   // "Post-Construction Cleaning" or "Pest Control & Fumigation" past the
   // ~60-char limit search engines display in full. This short form always
   // fits: longest current case is 50 chars.
-  const shortTitle = `${service.shortName} Nakuru | Twin Brothers`;
+  const shortTitle = serviceDetails[slug]?.seoTitle ?? `${service.shortName} Nakuru | Twin Brothers`;
 
-  // Under 160 chars, always includes the starting price and a phone CTA.
-  const description = service.startingPrice
-    ? `${service.tagline}. ${formatPriceRange(service.startingPrice)}. Call 0723 358 456 for a free quote.`
-    : `${service.tagline}. Call 0723 358 456 for a free quote.`;
+  // Under 160 chars, includes the starting price (where there is one) and a phone CTA.
+  const description =
+    serviceDetails[slug]?.seoDescription ??
+    (service.startingPrice
+      ? `${service.tagline}. ${formatPriceRange(service.startingPrice)}. Call ${phoneDisplay} to request a quotation.`
+      : `${service.tagline}. Call ${phoneDisplay} to request a quotation.`);
 
   const base = createMetadata({
     title: service.name,
@@ -98,9 +102,6 @@ export default async function ServiceDetailPage({
           breadcrumbSchema(breadcrumbItems),
           serviceSchema(detail),
           faqSchema(detail.faqs),
-          relatedTestimonials.length > 0
-            ? aggregateRatingSchema(relatedTestimonials)
-            : null,
         ])}
       />
 
@@ -132,7 +133,17 @@ export default async function ServiceDetailPage({
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button asChild size="lg" variant="primary">
-              <Link href="/contact">Get a Free Quote</Link>
+              <Link href={`/contact?service=${detail.slug}`}>Request a Quotation</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <a
+                href={whatsappHref(`Hello Twin Brothers, I would like a quotation for ${detail.name}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="MessageCircle" className="size-4" />
+                WhatsApp us
+              </a>
             </Button>
             {detail.startingPrice ? (
               <span className="font-[family-name:var(--font-mono)] text-sm font-medium text-[var(--color-primary-ink)]">
@@ -145,7 +156,7 @@ export default async function ServiceDetailPage({
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-lg)] shadow-[var(--shadow-card-hover)] lg:aspect-square">
           <Image
             src={detail.heroImage}
-            alt={`Twin Brothers ${detail.name} in Nakuru`}
+            alt={detail.heroAlt ?? `Twin Brothers ${detail.name} in Nakuru`}
             fill
             priority
             sizes="(min-width: 1024px) 40vw, 90vw"
@@ -161,6 +172,40 @@ export default async function ServiceDetailPage({
           <FeatureGrid items={detail.benefits} columns={detail.benefits.length >= 4 ? 4 : 3} />
         </div>
       </section>
+
+      {/* What the job involves (only on pages that define it) */}
+      {detail.problems && detail.problems.length > 0 ? (
+        <section className="container-content">
+          <SectionHeading eyebrow="The challenge" title="What this job involves" />
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {detail.problems.map((problem) => (
+              <li
+                key={problem.title}
+                className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
+              >
+                <p className="font-semibold text-[var(--color-ink)]">{problem.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--color-muted)]">{problem.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {detail.audiences && detail.audiences.length > 0 ? (
+        <section className="container-content">
+          <SectionHeading eyebrow="Who we work with" title="Who this service is for" />
+          <ul className="mt-6 flex flex-wrap gap-3">
+            {detail.audiences.map((audience) => (
+              <li
+                key={audience}
+                className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm text-[var(--color-body)]"
+              >
+                {audience}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {/* Included / Not included */}
       <section className="container-content grid gap-8 sm:grid-cols-2">
@@ -193,15 +238,27 @@ export default async function ServiceDetailPage({
               ))}
             </ul>
             <p className="mt-4 text-xs text-(--color-muted)">
-              Need one of these? Ask us — we can often arrange it or refer a trusted partner.
+              Need one of these? Ask us and we'll tell you whether it is something we can do.
             </p>
           </div>
         ) : null}
       </section>
 
+      {detail.safetyNote ? (
+        <section className="container-content">
+          <div className="flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-highlight)] p-5">
+            <Icon name="ShieldCheck" className="mt-0.5 size-5 shrink-0 text-[var(--color-primary)]" />
+            <div>
+              <p className="font-semibold text-[var(--color-ink)]">Safety and suitability</p>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--color-body)]">{detail.safetyNote}</p>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {/* Pricing */}
       <section className="container-content">
-        <SectionHeading eyebrow="Transparent pricing" title="How much does it cost?" />
+        <SectionHeading eyebrow="Pricing" title="Starting prices and quotations" />
         <div className="mt-8 flex flex-col gap-4 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:flex-row sm:items-center sm:justify-between">
           {detail.startingPrice ? (
             <p className="font-[family-name:var(--font-mono)] text-2xl font-semibold text-[var(--color-primary-ink)]">
@@ -212,6 +269,9 @@ export default async function ServiceDetailPage({
             {detail.pricingNote}
           </p>
         </div>
+        <p className="mt-3 text-xs text-(--color-muted)">
+          Starting prices are a guide. The final quotation is confirmed with you before any work begins.
+        </p>
       </section>
 
       {/* Areas we serve */}
@@ -231,6 +291,10 @@ export default async function ServiceDetailPage({
             </li>
           ))}
         </ul>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-(--color-muted)">
+          {detail.coverageNote ??
+            "For locations outside Nakuru town, tell us the exact location when you ask for a quotation. A transport charge may apply and is included in the quotation."}
+        </p>
         <p className="mt-4 text-sm text-(--color-muted)">
           Don't see your area listed?{" "}
           <Link href="/locations/nakuru" className="font-medium text-[var(--color-primary)] hover:underline">
@@ -282,8 +346,10 @@ export default async function ServiceDetailPage({
 
       <section className="container-content">
         <CTABanner
+          primaryHref={`/contact?service=${detail.slug}`}
+          whatsappMessage={`Hello Twin Brothers, I would like a quotation for ${detail.name}.`}
           title={`Ready to book ${detail.shortName.toLowerCase()}?`}
-          description="Call, WhatsApp, or send us your details and we'll confirm a price the same day."
+          description="Call, WhatsApp, or send us your details and we'll confirm your quotation before any work begins."
         />
       </section>
     </div>

@@ -1,42 +1,43 @@
 import type { FeatureGridItem } from "@/components/sections/feature-grid";
 import type { ProcessStep, Industry, FaqItem } from "@/types";
+import { businessHours } from "./site";
 
 export const whyChooseUs: FeatureGridItem[] = [
   {
-    icon: "Users",
-    title: "Trained, uniformed teams",
-    description:
-      "Every job is handled by a uniformed Twin Brothers crew, not a rotating cast of subcontractors.",
-  },
-  {
-    icon: "Sparkles",
-    title: "Professional-grade equipment",
-    description:
-      "Karcher extraction machines and rotary floor scrubbers for results a mop and bucket can't match.",
-  },
-  {
-    icon: "ShieldCheck",
-    title: "Fabric- and surface-safe products",
-    description:
-      "Cleaning agents matched to the material — upholstery, carpet, tile, and stone are each treated differently.",
-  },
-  {
     icon: "Clock",
-    title: "Punctual, scheduled visits",
+    title: "Clear starting prices",
     description:
-      "Book a time and the crew shows up ready to work — no chasing, no last-minute reshuffles.",
+      "Starting prices are published for every service, and the final quotation is confirmed with you before any work begins.",
   },
   {
     icon: "Building",
-    title: "Residential and commercial",
+    title: "Homes, businesses and hospitality",
     description:
-      "From single households to offices, hotels, and event venues across Nakuru.",
+      "Residential cleaning, office and post-construction cleaning, Airbnb housekeeping and pest control from one Nakuru business.",
+  },
+  {
+    icon: "Sparkles",
+    title: "Professional equipment",
+    description:
+      "Extraction machines and rotary floor scrubbers for jobs a mop and bucket can't handle.",
+  },
+  {
+    icon: "ShieldCheck",
+    title: "Products matched to the surface",
+    description:
+      "Upholstery, carpet, tile and stone are each treated with a product suited to the material.",
+  },
+  {
+    icon: "MessageCircle",
+    title: "Direct contact",
+    description:
+      "Call or WhatsApp the business directly to discuss the job, send photos and agree a quotation.",
   },
   {
     icon: "Leaf",
-    title: "Also offering pest control",
+    title: "Cleaning and pest control together",
     description:
-      "Twin Brothers is a cleaning and pest control company — ask about combining both for one visit.",
+      "Twin Brothers is a cleaning and pest control business, so one enquiry can cover both.",
   },
 ];
 
@@ -56,12 +57,12 @@ export const cleaningProcess: ProcessStep[] = [
     step: 3,
     title: "We clean",
     description:
-      "Our uniformed team arrives with the right equipment and products for the job.",
+      "Our team arrives with the equipment and products for the job.",
   },
   {
     step: 4,
-    title: "Walkthrough & sign-off",
-    description: "We check the work with you before we leave, so nothing is left unresolved.",
+    title: "Check and handover",
+    description: "We go through the finished work with you where possible, and put right anything that was missed.",
   },
 ];
 
@@ -77,8 +78,8 @@ export const industriesServed: Industry[] = [
     icon: "Building2",
   },
   {
-    name: "Hotels & Event Venues",
-    description: "Furniture, carpet, and floor cleaning for hospitality and event spaces.",
+    name: "Hotels & Hospitality",
+    description: "Housekeeping, furniture, carpet and floor cleaning for hospitality properties.",
     icon: "Building",
   },
   {
@@ -88,29 +89,33 @@ export const industriesServed: Industry[] = [
   },
 ];
 
+const hoursSentence = businessHours
+  .map((entry) => (entry.hours.toLowerCase() === "closed" ? `closed on ${entry.day}` : `${entry.day} ${entry.hours}`))
+  .join(", ");
+
 export const homeFaqs: FaqItem[] = [
   {
     question: "Which areas of Nakuru do you serve?",
     answer:
-      "Twin Brothers is based on Moses Mudavadi Road in Nakuru and serves homes and businesses in and around Nakuru town. Call or WhatsApp us to confirm coverage for your specific area.",
+      "Twin Brothers is based on Moses Mudavadi Road in Nakuru and serves homes and businesses in and around Nakuru town. For locations outside Nakuru town, tell us the exact location when you ask for a quotation: a transport charge may apply and is included in the quotation.",
   },
   {
     question: "Do you bring your own equipment and cleaning products?",
     answer:
-      "Yes. Our teams arrive with professional extraction machines, floor scrubbers, and fabric- or surface-appropriate cleaning products, so you don't need to supply anything.",
+      "Yes. We bring the equipment and cleaning products for the job, so you don't need to supply anything.",
   },
   {
     question: "How do I get a price for my job?",
     answer:
-      "Send us your property size, the service you need, and any specific concerns via WhatsApp, phone, or the contact form, and we'll confirm a price before scheduling.",
+      "Starting prices are shown on this site. Send us your property size, the service you need and any specific concerns by WhatsApp, phone or the contact form, and we'll confirm the final quotation before any work is scheduled.",
   },
   {
     question: "Do you offer pest control as well as cleaning?",
     answer:
-      "Yes — Twin Brothers Cleaning & Pest Control Services offers both. Ask us about combining a cleaning visit with pest control.",
+      "Yes. Twin Brothers Cleaning & Pest Control Services offers fumigation and pest treatment for homes and commercial premises, alongside cleaning. Ask us about combining both.",
   },
   {
     question: "What are your operating hours?",
-    answer: "We operate Monday to Saturday, 7:00 AM to 6:00 PM, and are closed on Sundays.",
+    answer: `Our hours are ${hoursSentence}.`,
   },
 ];

@@ -3,9 +3,9 @@ import type { BusinessHours, ContactChannel } from "@/types";
 export const siteConfig = {
   name: "Twin Brothers Cleaning Service",
   shortName: "Twin Brothers Cleaning",
-  tagline: "Nakuru's trusted cleaning partner for homes and businesses",
+  tagline: "Cleaning, pest control and property care in Nakuru",
   description:
-    "Twin Brothers Cleaning Service delivers professional house cleaning, office cleaning, carpet, sofa, mattress and post-construction cleaning across Nakuru, Kenya — vetted teams and a satisfaction guarantee on every job.",
+    "Professional cleaning, pest control and property care solutions for residential, commercial and hospitality properties in Nakuru, Kenya.",
   url: "https://www.twinbrotherscleaning.co.ke",
   legalName: "Twin Brothers Cleaning & Pest Control Services",
   locale: "en-KE",

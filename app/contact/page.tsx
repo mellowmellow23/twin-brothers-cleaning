@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PhoneCall, MessageCircle, MapPin, Clock, Star } from "lucide-react";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { SectionHeading } from "@/components/sections/section-heading";
@@ -8,6 +9,7 @@ import { SocialLinks } from "@/components/ui/social-links";
 import { JsonLd } from "@/components/seo/json-ld";
 import { contactChannels, businessHours, googleBusinessProfile } from "@/lib/data/site";
 import { createMetadata } from "@/lib/metadata";
+import { whatsappHref } from "@/lib/utils/whatsapp";
 import { pageGraphSchema, webPageSchema, breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = createMetadata({
@@ -43,9 +45,10 @@ export default function ContactPage() {
       <div className="container-content">
         <Breadcrumbs items={breadcrumbItems} />
         <SectionHeading
+          as="h1"
           eyebrow="Get in touch"
-          title="Let's get your space cleaned"
-          description="Call or WhatsApp us directly for the fastest response, or send your details below and we'll confirm a price the same day."
+          title="Request a quotation"
+          description="Call or WhatsApp us directly, or send your details below. Starting prices are on our services pages, and we confirm the final quotation before any work begins."
         />
       </div>
 
@@ -53,7 +56,11 @@ export default function ContactPage() {
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="flex-1">
-              <a href={whatsapp?.href} target="_blank" rel="noopener noreferrer">
+              <a
+                href={whatsappHref("Hello Twin Brothers, I would like a quotation.")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <MessageCircle className="size-4" aria-hidden="true" />
                 WhatsApp Us
               </a>
@@ -66,7 +73,7 @@ export default function ContactPage() {
             </Button>
           </div>
           <p className="text-center text-xs text-[var(--color-muted)] sm:text-left">
-            Alternative line: <a href="tel:+254718208407" className="font-medium hover:text-[var(--color-primary)]">0718 208 407</a>
+            WhatsApp number: <a href={whatsapp?.href} target="_blank" rel="noopener noreferrer" className="font-medium hover:text-[var(--color-primary)]">{whatsapp?.value}</a>
           </p>
 
           <div>
@@ -138,10 +145,12 @@ export default function ContactPage() {
         <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8">
           <h2 className="text-xl font-medium text-[var(--color-ink)]">Request a Quote</h2>
           <p className="mt-1 text-sm text-[var(--color-muted)]">
-            Tell us about the job and we'll get back to you with a price.
+            Tell us about the job and we'll get back to you with a quotation.
           </p>
           <div className="mt-6">
-            <ContactForm />
+            <Suspense fallback={null}>
+              <ContactForm />
+            </Suspense>
           </div>
         </div>
       </div>

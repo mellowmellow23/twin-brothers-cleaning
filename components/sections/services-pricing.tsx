@@ -16,8 +16,8 @@ export function ServicesPricing() {
     <section id="prices" className="container-content scroll-mt-24">
       <SectionHeading
         eyebrow="Services & prices"
-        title="Clear prices, booked in one message"
-        description="Starting prices for every service. We confirm the exact price before any work begins, with no surprise add-ons."
+        title="Clear starting prices"
+        description="These are starting prices. We confirm the final quotation with you, based on the size and condition of the property, before any work begins."
       />
       <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {ordered.map((service) => {

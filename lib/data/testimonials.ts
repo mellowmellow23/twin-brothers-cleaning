@@ -1,8 +1,9 @@
 import type { Testimonial } from "@/types";
 
 /**
- * Real reviews from the Twin Brothers Cleaning Services Google Business
- * Profile (pulled 2026-07-24). Reviewer names aren't exposed via the lookup
+ * Reviews from the Twin Brothers Cleaning Services Google Business
+ * Profile (pulled 2026-07-24). Star ratings are not displayed because the
+ * individual ratings were not available (showRating: false). Reviewer names aren't exposed via the lookup
  * used here, so these are honestly attributed as "Google review" rather than
  * given an invented name. Text has been lightly tidied for typos/punctuation
  * only — meaning is unchanged. Individual star ratings weren't available
@@ -17,6 +18,7 @@ export const testimonials: Testimonial[] = [
     authorName: "Google review",
     quote: "I love everything about your services. Good job.",
     rating: 5,
+    showRating: false,
     source: "google",
   },
   {
@@ -25,6 +27,7 @@ export const testimonials: Testimonial[] = [
     quote:
       "These people are amazing — they do their work wholeheartedly, and you can trust them with your place even if you're not around. They'll do the work and leave your place shining and clean. If you need anything cleaning-related, just call them — you'll enjoy their work.",
     rating: 5,
+    showRating: false,
     source: "google",
   },
   {
@@ -33,6 +36,7 @@ export const testimonials: Testimonial[] = [
     quote:
       "This is one of the most efficient, trustworthy teams I've ever come across. I loved their work — my house was left simply superb.",
     rating: 5,
+    showRating: false,
     serviceSlug: "house-cleaning",
     source: "google",
   },
@@ -42,6 +46,7 @@ export const testimonials: Testimonial[] = [
     quote:
       "You can't imagine how amazing these cleaners are — they've done wonders in my workplace. My people don't have to strain anymore. If you need anything cleaning-related, just look for Twin Brothers Services.",
     rating: 5,
+    showRating: false,
     serviceSlug: "office-cleaning",
     source: "google",
   },
@@ -50,6 +55,7 @@ export const testimonials: Testimonial[] = [
     authorName: "Google review",
     quote: "Excellent job.",
     rating: 5,
+    showRating: false,
     source: "google",
   },
 ];

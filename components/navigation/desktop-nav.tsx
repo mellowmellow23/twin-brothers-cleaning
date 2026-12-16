@@ -27,40 +27,80 @@ export function DesktopNav({ items }: { items: NavGroup[] }) {
                 </Link>
               </NavigationMenu.Trigger>
               <NavigationMenu.Content className="absolute left-0 top-full w-full data-[motion=from-start]:animate-in data-[motion=from-start]:fade-in">
-                <ul className="grid w-[560px] grid-cols-2 gap-1 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-[var(--shadow-card-hover)]">
-                  {services.map((service) => (
-                    <li key={service.slug}>
-                      <NavigationMenu.Link asChild>
-                        <Link
-                          href={service.href}
-                          className="flex items-start gap-3 rounded-[var(--radius-sm)] p-3 hover:bg-[var(--color-surface-sunken)]"
-                        >
-                          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
-                            <Icon name={service.icon} className="size-4" />
-                          </span>
-                          <span>
-                            <span className="block text-sm font-medium text-[var(--color-ink)]">
-                              {service.shortName}
-                            </span>
-                            <span className="mt-0.5 block text-xs text-[var(--color-muted)]">
-                              {service.tagline}
-                            </span>
-                          </span>
-                        </Link>
-                      </NavigationMenu.Link>
-                    </li>
-                  ))}
-                  <li className="col-span-2">
-                    <NavigationMenu.Link asChild>
-                      <Link
-                        href="/services"
-                        className="block rounded-[var(--radius-sm)] px-3 py-2.5 text-center text-sm font-semibold text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)]"
-                      >
-                        View all services
-                      </Link>
-                    </NavigationMenu.Link>
-                  </li>
-                </ul>
+                <div className="w-[640px] rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-[var(--shadow-card-hover)]">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <p className="px-3 pb-1 pt-2 font-[family-name:var(--font-mono)] text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                        Residential & Hospitality
+                      </p>
+                      <ul>
+                        {services
+                          .filter((service) => service.audience === "residential")
+                          .map((service) => (
+                            <li key={service.slug}>
+                              <NavigationMenu.Link asChild>
+                                <Link
+                                  href={service.href}
+                                  className="flex items-start gap-3 rounded-[var(--radius-sm)] p-2.5 hover:bg-[var(--color-surface-sunken)]"
+                                >
+                                  <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+                                    <Icon name={service.icon} className="size-4" />
+                                  </span>
+                                  <span>
+                                    <span className="block text-sm font-medium text-[var(--color-ink)]">
+                                      {service.shortName}
+                                    </span>
+                                    <span className="mt-0.5 block text-xs text-[var(--color-muted)]">
+                                      {service.tagline}
+                                    </span>
+                                  </span>
+                                </Link>
+                              </NavigationMenu.Link>
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <p className="px-3 pb-1 pt-2 font-[family-name:var(--font-mono)] text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                        Commercial & Property
+                      </p>
+                      <ul>
+                        {services
+                          .filter((service) => service.audience === "commercial")
+                          .map((service) => (
+                            <li key={service.slug}>
+                              <NavigationMenu.Link asChild>
+                                <Link
+                                  href={service.href}
+                                  className="flex items-start gap-3 rounded-[var(--radius-sm)] p-2.5 hover:bg-[var(--color-surface-sunken)]"
+                                >
+                                  <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+                                    <Icon name={service.icon} className="size-4" />
+                                  </span>
+                                  <span>
+                                    <span className="block text-sm font-medium text-[var(--color-ink)]">
+                                      {service.shortName}
+                                    </span>
+                                    <span className="mt-0.5 block text-xs text-[var(--color-muted)]">
+                                      {service.tagline}
+                                    </span>
+                                  </span>
+                                </Link>
+                              </NavigationMenu.Link>
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <NavigationMenu.Link asChild>
+                    <Link
+                      href="/services"
+                      className="mt-2 block rounded-[var(--radius-sm)] px-3 py-2.5 text-center text-sm font-semibold text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)]"
+                    >
+                      View all services
+                    </Link>
+                  </NavigationMenu.Link>
+                </div>
               </NavigationMenu.Content>
             </NavigationMenu.Item>
           ) : (

@@ -28,7 +28,7 @@ export function GalleryGrid({ images, className }: GalleryGridProps) {
             src={image.src}
             alt={image.alt}
             fill
-            loading={index < 4 ? "eager" : "lazy"}
+
             sizes="(min-width: 1024px) 25vw, 50vw"
             className="object-cover transition-transform duration-300 hover:scale-105"
           />

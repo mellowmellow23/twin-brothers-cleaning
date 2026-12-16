@@ -34,9 +34,9 @@ export const blogPosts: BlogPost[] = [
     slug: "signs-your-office-needs-a-better-cleaning-contract",
     title: "5 Signs Your Office Needs a Better Cleaning Contract",
     excerpt:
-      "A rotating cast of cleaners, inconsistent results, and last-minute no-shows are common complaints. Here's what to look for instead.",
+      "Inconsistent results, unclear scope and last-minute no-shows are common complaints about cleaning contracts. Here's what to look for instead.",
     content:
-      "Inconsistent staffing is the most common complaint we hear from businesses switching providers — a different person each week means standards vary constantly, and nobody develops familiarity with your space.\n\nOther signs it's time to review your contract include: cleaning that only ever addresses visible mess and skips washrooms or high-touch surfaces, no clear point of contact when something goes wrong, and pricing that doesn't map clearly to the floor area or scope being cleaned.\n\nA well-structured commercial cleaning contract should specify exactly what's covered, who is doing it, and how issues get resolved — not just a vague promise of 'daily cleaning'.",
+      "Inconsistent staffing is a common complaint about cleaning providers — when the person changes from week to week, standards can vary and nobody gets to know your space.\n\nOther signs it's time to review your contract include: cleaning that only ever addresses visible mess and skips washrooms or high-touch surfaces, no clear point of contact when something goes wrong, and pricing that doesn't map clearly to the floor area or scope being cleaned.\n\nA well-structured commercial cleaning contract should specify exactly what's covered, who is doing it, and how issues get resolved — not just a vague promise of 'daily cleaning'.",
     coverImage: "/images/team/team-shopfront-1.jpeg",
     category: category("commercial"),
     author,

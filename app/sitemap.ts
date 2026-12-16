@@ -15,8 +15,15 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: Me
   { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
 ];
 
+/**
+ * Date the site content was last meaningfully changed. Update this when pages
+ * change. (It used to be "now" on every build, which tells search engines that
+ * every page changed every time.)
+ */
+const CONTENT_LAST_UPDATED = new Date("2026-12-15");
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const lastModified = CONTENT_LAST_UPDATED;
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: new URL(route.path, siteConfig.url).toString(),
