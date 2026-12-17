@@ -3,6 +3,12 @@ import type { Testimonial } from "@/types";
 import { formatDate } from "@/lib/utils/format";
 
 export function ReviewCard({ testimonial }: { testimonial: Testimonial }) {
+  // Anonymous Google reviews use "Google review" as the name. Say it once, not twice.
+  const isAnonymousGoogle =
+    testimonial.source === "google" && testimonial.authorName.trim().toLowerCase() === "google review";
+  const details = [testimonial.authorRole, testimonial.organization].filter(Boolean).join(", ");
+  const hasDetails = Boolean(details) || Boolean(testimonial.datePublished) || (testimonial.source === "google" && !isAnonymousGoogle);
+
   return (
     <figure className="flex h-full flex-col rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
       {testimonial.showRating ? (
@@ -25,15 +31,17 @@ export function ReviewCard({ testimonial }: { testimonial: Testimonial }) {
         <p className="text-sm font-semibold text-[var(--color-ink)]">
           {testimonial.authorName}
         </p>
-        <p className="text-xs text-[var(--color-muted)]">
-          {[testimonial.authorRole, testimonial.organization].filter(Boolean).join(", ")}
-          {testimonial.authorRole || testimonial.organization ? " · " : ""}
-          {testimonial.datePublished ? (
-            <time dateTime={testimonial.datePublished}>{formatDate(testimonial.datePublished)}</time>
-          ) : testimonial.source === "google" ? (
-            <span>Google review</span>
-          ) : null}
-        </p>
+        {hasDetails ? (
+          <p className="text-xs text-[var(--color-muted)]">
+            {details}
+            {details && (testimonial.datePublished || (testimonial.source === "google" && !isAnonymousGoogle)) ? " · " : ""}
+            {testimonial.datePublished ? (
+              <time dateTime={testimonial.datePublished}>{formatDate(testimonial.datePublished)}</time>
+            ) : testimonial.source === "google" && !isAnonymousGoogle ? (
+              <span>Google review</span>
+            ) : null}
+          </p>
+        ) : null}
       </figcaption>
     </figure>
   );
