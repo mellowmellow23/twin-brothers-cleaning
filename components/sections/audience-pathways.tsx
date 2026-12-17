@@ -18,8 +18,8 @@ const pathways: Pathway[] = [
   {
     id: "residential-hospitality",
     eyebrow: "Residential & Hospitality",
-    title: "For homes, Airbnb hosts and hospitality properties",
-    description: "Home and upholstery cleaning, Airbnb housekeeping and pest control.",
+    title: "Services for Homes & Hospitality Businesses",
+    description: "Home and upholstery cleaning, Airbnb housekeeping and pest control. Pick a category to see the services.",
     categories: [
       { id: "residential-upholstery", label: "Residential cleaning & upholstery care" },
       { id: "hospitality-pest", label: "Airbnb housekeeping & pest control" },
@@ -29,8 +29,8 @@ const pathways: Pathway[] = [
   {
     id: "commercial-property",
     eyebrow: "Commercial & Property",
-    title: "For businesses, developers and property managers",
-    description: "Office and facility cleaning, and cleaning after building or renovation.",
+    title: "Services for Commercial Properties & Developers",
+    description: "Office and facility cleaning, and cleaning after building or renovation. Pick a category to see the services.",
     categories: [
       { id: "commercial-facility", label: "Commercial & facility cleaning" },
       { id: "post-construction-handover", label: "Post-construction & handover cleaning" },
@@ -43,6 +43,9 @@ const pathways: Pathway[] = [
 export function AudiencePathways() {
   return (
     <section className="container-content" aria-label="Choose your pathway">
+      <p className="mb-6 max-w-2xl text-sm text-[var(--color-muted)]">
+        Not sure which category fits? Choose the pathway that matches your property. Each one points to the service categories above.
+      </p>
       <div className="grid gap-6 lg:grid-cols-2">
         {pathways.map((pathway) => (
           <div

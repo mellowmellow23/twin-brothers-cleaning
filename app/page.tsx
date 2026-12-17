@@ -22,9 +22,9 @@ import { pageGraphSchema, webPageSchema, faqSchema, breadcrumbSchema } from "@/l
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = createMetadata({
-  title: "Twin Brothers Cleaning Service | Nakuru - Fumigation, Sofa & Carpet Cleaning",
+  title: "Cleaning & Pest Control Services in Nakuru | Twin Brothers",
   description:
-    "Professional cleaning, pest control and property housekeeping for homes, businesses and hospitality properties in Nakuru. Call 0723 358 456.",
+    "Residential, commercial, post-construction and Airbnb cleaning services in Nakuru, alongside pest control and fumigation. Request a quotation from Twin Brothers.",
   path: "/",
   keywords: [
     "cleaning service Nakuru",

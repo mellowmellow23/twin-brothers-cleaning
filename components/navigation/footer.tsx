@@ -13,7 +13,7 @@ export function Footer() {
     <footer className="border-t border-[var(--color-border)] bg-[var(--color-ink)] text-white/80">
       <div className="sweep-divider" aria-hidden="true" />
       <div className="container-wide py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr]">
           <div>
             <Logo variant="light" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
@@ -35,9 +35,10 @@ export function Footer() {
             </a>
           </div>
 
-          <FooterColumn title="Company" links={footerNav.company} />
-          <FooterColumn title="Services" links={footerNav.services} />
-          <FooterColumn title="Locations" links={footerNav.locations} />
+          <div className="flex flex-col gap-8">
+            <FooterColumn title="Company" links={footerNav.company} />
+            <FooterColumn title="Locations" links={footerNav.locations} />
+          </div>
 
           <div>
             <h3 className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-wide text-white/50">
@@ -85,6 +86,32 @@ export function Footer() {
             </ul>
           </div>
         </div>
+
+        <nav aria-label="Services" className="mt-12 border-t border-white/10 pt-10">
+          <h3 className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-wide text-white/50">
+            Our services
+          </h3>
+          <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {footerNav.serviceGroups.map((group) => (
+              <div key={group.href}>
+                <h4 className="text-sm font-semibold leading-snug text-white">
+                  <Link href={group.href} className="hover:text-[var(--color-accent)]">
+                    {group.title}
+                  </Link>
+                </h4>
+                <ul className="mt-3 flex flex-col gap-2 text-sm">
+                  {group.links.map((link) => (
+                    <li key={link.label}>
+                      <Link href={link.href} className="block py-0.5 text-white/70 hover:text-white">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </nav>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>
