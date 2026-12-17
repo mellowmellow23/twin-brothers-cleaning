@@ -22,6 +22,7 @@ import { locations } from "@/lib/data/locations";
 import { formatPriceRange } from "@/lib/utils/format";
 import { whatsappHref } from "@/lib/utils/whatsapp";
 import { contactChannels } from "@/lib/data/site";
+import { getCategory, categoryHref } from "@/lib/data/categories";
 import { createMetadata } from "@/lib/metadata";
 import {
   pageGraphSchema,
@@ -125,7 +126,14 @@ export default async function ServiceDetailPage({
             {detail.openingHook}
           </p>
           <p className="mt-3 text-sm text-(--color-muted)">
-            Serving{" "}
+            Part of{" "}
+            <Link
+              href={categoryHref(detail.category)}
+              className="font-medium text-[var(--color-primary)] hover:underline"
+            >
+              {getCategory(detail.category).name}
+            </Link>
+            . Serving{" "}
             <Link href="/locations/nakuru" className="font-medium text-[var(--color-primary)] hover:underline">
               Nakuru Town and the surrounding area
             </Link>
@@ -145,6 +153,14 @@ export default async function ServiceDetailPage({
                 WhatsApp us
               </a>
             </Button>
+            {contactChannels.find((channel) => channel.type === "phone") ? (
+              <a
+                href={contactChannels.find((channel) => channel.type === "phone")?.href}
+                className="text-sm font-semibold text-[var(--color-primary)] underline-offset-4 hover:underline"
+              >
+                Or call {phoneDisplay}
+              </a>
+            ) : null}
             {detail.startingPrice ? (
               <span className="font-[family-name:var(--font-mono)] text-sm font-medium text-[var(--color-primary-ink)]">
                 {formatPriceRange(detail.startingPrice)}

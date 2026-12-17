@@ -1,6 +1,6 @@
 import type { ServiceDetail } from "@/types";
 import { services } from "./services";
-import { cleaningProcess } from "./content";
+import { cleaningProcess, transportNote } from "./content";
 
 interface DetailExtras {
   heroImage: string;
@@ -30,6 +30,12 @@ const detailExtras: Record<string, DetailExtras> = {
       "Dust builds up faster than you'd like to admit, the bathroom never quite looks 'done', and finding a full day to deep clean the whole house rarely happens. A team working through a fixed checklist can finish in a few hours what takes a busy household a full weekend.",
     pricingNote:
       "Starting prices for a full general clean, by home size: KES 6,000 for a 1-bedroom, KES 9,000 for a 2-bedroom, KES 15,000 for a 3-bedroom and KES 20,000 for a 4-bedroom. Larger homes are quoted on request. We confirm the final quotation with you before any work begins, based on the size and condition of the home.",
+    audiences: [
+      "Homeowners and tenants",
+      "Busy households wanting regular cleaning",
+      "Landlords preparing a home for new tenants",
+      "Apartment and estate residents in Nakuru",
+    ],
     benefits: [
       {
         icon: "Sparkles",
@@ -105,7 +111,13 @@ const detailExtras: Record<string, DetailExtras> = {
     openingHook:
       "A reception area that looks tired, a washroom that gets complaints, or a cleaning routine nobody checks — none of it looks good in front of clients or staff. A fixed schedule and a fixed checklist address all three.",
     pricingNote:
-      "Office cleaning for a small office starts from KES 6,000 per visit. Larger offices and recurring daily, weekly or monthly cleaning are quoted once we know the floor area, how often you need us and the scope — by phone or after a short site visit. We confirm the final quotation with you before any work starts.",
+      "Office cleaning and janitorial services for a small office start from KES 6,000 per visit. Larger offices and recurring daily, weekly or monthly cleaning are quoted once we know the floor area, how often you need us and the scope — by phone or after a short site visit. We confirm the final quotation with you before any work starts.",
+    audiences: [
+      "Offices and professional firms",
+      "Shops and retail spaces",
+      "Business owners and facility managers",
+      "Property managers",
+    ],
     benefits: [
       {
         icon: "Building2",
@@ -133,6 +145,7 @@ const detailExtras: Record<string, DetailExtras> = {
       },
     ],
     included: [
+      "Janitorial services: regular washroom, floor and common-area cleaning on an agreed schedule",
       "Workstations, desks, and communal surfaces wiped down",
       "Washrooms cleaned, restocked, and descaled",
       "Floors vacuumed, mopped, or buffed depending on surface",
@@ -184,6 +197,12 @@ const detailExtras: Record<string, DetailExtras> = {
       "Old coffee stains, a musty smell after the rains, or carpets that just look flat and grey no matter how often they're vacuumed — regular vacuuming only ever lifts surface dust. The dirt and odor sitting deep in the fibres needs actual extraction.",
     pricingNote:
       "Carpet cleaning is priced by carpet size, in feet: KES 800 for a 3x5, KES 1,000 for a 4x6, KES 1,500 for a 5x6, KES 2,000 for a 5x8, KES 2,500 for a 6x8, KES 2,700 for a 6x9, KES 3,500 for a 7x10, KES 4,000 for an 8x10, KES 5,500 for a 9x12, KES 7,000 for a 10x14, KES 9,000 for a 12x15. Wall-to-wall and larger carpets are priced at about KES 50 per sq. ft once we know the dimensions. These are starting prices; we confirm the final quotation once we know the carpet size and condition.",
+    audiences: [
+      "Homeowners and tenants",
+      "Offices and commercial spaces",
+      "Guest houses, hotels and Airbnb hosts",
+      "Landlords preparing a property",
+    ],
     benefits: [
       {
         icon: "Droplets",
@@ -257,6 +276,12 @@ const detailExtras: Record<string, DetailExtras> = {
       "Your sofa can end up looking years older than it is — flattened cushions, a faint smell that never quite airs out, stains from spills or pets that regular vacuuming can't touch. A proper extraction clean brings both the look and the smell back to new.",
     pricingNote:
       "Sofa and upholstery cleaning is KES 650 per seat, so a 3-seater sofa is KES 1,950. Armchairs, dining chairs and other items are quoted once you send us the details. We confirm the final quotation before any work begins.",
+    audiences: [
+      "Homeowners and tenants",
+      "Offices and reception areas",
+      "Restaurants, hotels and lounges",
+      "Airbnb hosts and landlords",
+    ],
     benefits: [
       {
         icon: "Sofa",
@@ -290,6 +315,10 @@ const detailExtras: Record<string, DetailExtras> = {
       "Spot treatment for stains",
       "Deodorizing",
       "Drying time guidance before use",
+    ],
+    notIncluded: [
+      "Furniture repair, re-upholstery or re-dyeing",
+      "Removal of permanent stains, burns or fabric damage (we tell you what to expect when we assess the item)",
     ],
     faqs: [
       {
@@ -329,7 +358,7 @@ const detailExtras: Record<string, DetailExtras> = {
     seoDescription:
       "Professional post-construction cleaning in Nakuru. We help prepare newly built and renovated properties for occupation with detailed cleaning services. Request a quotation.",
     openingHook:
-      "Builders leave behind more than an empty shell: cement dust in every corner, paint spatter on tile, a grout haze that won't mop away and packaging everywhere. We help prepare newly built and renovated properties for occupation, with detailed cleaning from the first debris sweep to the final check.",
+      "New builds and renovations leave behind more than an empty shell: builders' dust in every corner, paint spatter on tile, a grout haze that won't mop away and packaging everywhere. We help prepare newly built and renovated properties for occupation or handover, with detailed cleaning from the first debris sweep to the final check.",
     pricingNote:
       "Post-construction cleaning starts from KES 8,000 for a small unit or apartment. Larger houses and commercial sites are quoted after a walkthrough or a review of photos, because the price depends on the size of the property and how much dust and debris there is. We confirm the final quotation with you before any work is scheduled.",
     problems: [
@@ -365,45 +394,45 @@ const detailExtras: Record<string, DetailExtras> = {
     benefits: [
       {
         icon: "HardHat",
-        title: "Debris and dust removal first",
+        title: "Builders' dust removal",
         description:
-          "Offcuts, packaging and construction dust are cleared before the detail cleaning begins.",
-      },
-      {
-        icon: "Sparkles",
-        title: "Detailed finish",
-        description:
-          "Skirting, light fittings, window tracks and cabinet interiors are cleaned, not just floors and open surfaces.",
+          "Debris, packaging and offcuts are cleared first, then fine cement and plaster dust is removed from surfaces, vents and fittings.",
       },
       {
         icon: "Wind",
-        title: "Floor scrubbing",
+        title: "Floor and surface cleaning",
         description:
-          "Rotary scrubbers help lift cement residue and grout haze from tile and stone that mopping can't remove.",
+          "Tile, stone, concrete and other surfaces cleaned, with rotary scrubbing for cement residue and grout haze.",
+      },
+      {
+        icon: "Sparkles",
+        title: "Window and interior detailing",
+        description:
+          "Interior glass, window tracks, frames, skirting, light fittings and cabinet interiors, not just floors and open surfaces.",
       },
       {
         icon: "Timer",
-        title: "Planned around your handover",
+        title: "Ready for occupation or handover",
         description:
-          "Tell us your handover or move-in date when you request a quotation, and ask about weekend or short-notice availability.",
+          "Planned around your handover or move-in date, finished with a final check. Ask about weekend or short-notice availability.",
       },
     ],
     included: [
       "Debris, packaging and offcut removal",
-      "Dust removal from surfaces, vents and fittings",
-      "Rotary scrubbing of tile, stone and concrete floors",
-      "Interior window glass and window tracks",
+      "Builders' dust removal from surfaces, vents and fittings",
+      "Floor and surface cleaning, including rotary scrubbing of tile, stone and concrete floors",
+      "Window and interior detailing: interior glass, window tracks, frames, skirting and light fittings",
       "Cabinet, wardrobe and drawer interior wipe-down",
-      "Final detail check before handover or move-in",
+      "Preparation for occupation or handover, with a final check",
     ],
     notIncluded: [
-      "Structural repair, snagging or paint touch-ups",
+      "Hazardous waste disposal or removal of bulk construction waste",
+      "Building, repair, snagging or paint touch-up work",
       "Window cleaning at height, unless it has been assessed and approved for safety first",
     ],
     safetyNote:
       "Work at height is not carried out as a routine add-on. If your site needs it, we assess access, equipment and safety arrangements first, and we will tell you if it is not something we can do.",
-    coverageNote:
-      "Based on Moses Mudavadi Road, we serve Nakuru town and the surrounding neighbourhoods. For sites outside Nakuru town, tell us the exact location when you request a quotation. A transport charge may apply and will be included in the quotation.",
+    coverageNote: `Based on Moses Mudavadi Road, we serve Nakuru town and the surrounding neighbourhoods. ${transportNote}`,
     process: [
       {
         step: 1,
@@ -425,7 +454,7 @@ const detailExtras: Record<string, DetailExtras> = {
       },
       {
         step: 4,
-        title: "Clean and final check",
+        title: "Clean, check and handover",
         description:
           "Debris is cleared first, then dust removal and detail cleaning. We go through the finished work with you or your site manager.",
       },
@@ -440,6 +469,11 @@ const detailExtras: Record<string, DetailExtras> = {
         question: "Can you handle heavy dust and debris, not just surface cleaning?",
         answer:
           "Yes — the service starts with debris and dust removal, with detail cleaning following once the space is clear.",
+      },
+      {
+        question: "Do you clean after renovations as well as new builds?",
+        answer:
+          "Yes. Renovation cleaning after painting, tiling, joinery or other works is covered, as well as new builds.",
       },
       {
         question: "Do you work with contractors, developers and site managers?",
@@ -473,6 +507,12 @@ const detailExtras: Record<string, DetailExtras> = {
       "A mattress absorbs years of sweat, dust, and skin cells that no bedsheet can fully block — and it's exactly the kind of buildup that triggers allergies or just makes a room smell 'off' without anyone knowing why. Deep vacuuming and steam sanitization deals with what's actually inside it.",
     pricingNote:
       "Mattress cleaning is KES 1,500 per mattress. For several mattresses, or unusually large or heavily soiled ones, we confirm one clear quotation before work begins.",
+    audiences: [
+      "Households",
+      "Airbnb hosts and short-stay properties",
+      "Hostels and guest houses",
+      "Landlords preparing a property",
+    ],
     benefits: [
       {
         icon: "BedDouble",
@@ -505,6 +545,10 @@ const detailExtras: Record<string, DetailExtras> = {
       "Stain spot-treatment",
       "Deodorizing",
       "Drying time guidance before re-making the bed",
+    ],
+    notIncluded: [
+      "Mattress repair or replacement",
+      "Removal of permanent stains or damage (we tell you what to expect when we assess the mattress)",
     ],
     faqs: [
       {
@@ -543,6 +587,12 @@ const detailExtras: Record<string, DetailExtras> = {
       "One bed bug bite or a cockroach sighting at night is usually enough to tell you it is more than a one-off. Bed bugs and cockroaches breed quickly, so acting early usually makes treatment simpler. We treat homes, Airbnb units and commercial premises.",
     pricingNote:
       "Fumigation for homes is priced by size: KES 4,500 for a 1-bedroom, KES 6,000 for a 2-bedroom and KES 7,500 for a 3-bedroom. Commercial and general spaces are KES 25 per sq. m. Termites, snakes and heavy infestations start from KES 8,000. These are starting prices; we confirm the final quotation after hearing the details or inspecting the property.",
+    audiences: [
+      "Homeowners and tenants",
+      "Airbnb hosts and landlords",
+      "Restaurants and food businesses",
+      "Offices and commercial property managers",
+    ],
     benefits: [
       {
         icon: "Bug",
@@ -651,6 +701,11 @@ const detailExtras: Record<string, DetailExtras> = {
       "Between a 10am check-out and a 2pm check-in, a unit has to go from lived-in to guest-ready, and one missed hair or a creased bed can cost you a review. A turnover clean done to a fixed checklist takes that job off your plate. We provide housekeeping and turnover cleaning, not property management.",
     pricingNote:
       "Turnover cleaning is priced per booking by unit size: KES 2,500 for a studio or bedsitter, KES 3,500 for a 1-bedroom, KES 4,500 for a 2-bedroom and KES 6,000 for a 3-bedroom. Larger units are quoted on request. These are starting prices; we confirm the final quotation once we know the unit size and condition.",
+    audiences: [
+      "Airbnb hosts",
+      "Serviced apartment and short-stay owners",
+      "Property owners who need turnover housekeeping between guests",
+    ],
     benefits: [
       {
         icon: "Timer",
@@ -679,6 +734,7 @@ const detailExtras: Record<string, DetailExtras> = {
     ],
     included: [
       "Full clean of kitchen, bathrooms, bedrooms and living areas",
+      "Bedroom and bathroom preparation for arriving guests",
       "Bed making with the linen you provide",
       "Bathroom sanitising and restocking of guest toiletries (supplied by you)",
       "Rubbish removal, floors vacuumed and mopped",
@@ -723,6 +779,12 @@ const detailExtras: Record<string, DetailExtras> = {
       "A greasy cooker, grime behind the fridges and a dirty back-of-house put customers off and can attract pests. Twin Brothers deep-cleans kitchens and dining areas on a schedule that works around your service, and can pair it with fumigation.",
     pricingNote:
       "Kitchen deep cleans are KES 10,000 for a small kitchen and KES 15,000 for a restaurant kitchen. Hotel and large kitchens are quoted after a site visit. Monthly contracts (scheduled cleaning plus a weekly deep clean) are quoted to suit your premises, so contact us for a price. Shops and other premises are quoted once we know the size and scope. We confirm the final quotation before any work begins.",
+    audiences: [
+      "Restaurant and cafe owners",
+      "Hotel and lodge kitchens",
+      "Food business managers",
+      "Shops and other commercial premises",
+    ],
     benefits: [
       {
         icon: "Clock",
@@ -797,7 +859,7 @@ const detailExtras: Record<string, DetailExtras> = {
     heroAlt: "The Twin Brothers Cleaning & Pest Control Services team outside their Nakuru shopfront",
     seoTitle: "Commercial Dusting & Window Cleaning Nakuru | Twin Brothers",
     seoDescription:
-      "Commercial dusting, high-level dusting and window cleaning for Nakuru offices, shops and commercial premises. Work at height is subject to safety assessment. Request a quotation.",
+      "Commercial dusting, high-level dusting and window cleaning for Nakuru commercial premises, subject to safety assessment. Request a quotation.",
     openingHook:
       "Dust settles on ceiling fittings, shelving tops, ledges and window frames long before it shows on the floor. Commercial dusting, high-level dusting and window cleaning keep offices, shops and other commercial premises looking cared for. Any work at height is only done after a safety and capability assessment.",
     pricingNote:
@@ -848,8 +910,7 @@ const detailExtras: Record<string, DetailExtras> = {
     ],
     safetyNote:
       "Work at height is not offered as an unrestricted service. Every job is assessed first for access, equipment, safety arrangements and operational approval. If a site does not meet that standard, we will decline the work or tell you it is not something we can do.",
-    coverageNote:
-      "Based on Moses Mudavadi Road, we serve Nakuru town and the surrounding neighbourhoods. For sites outside Nakuru town, tell us the exact location when you request a quotation. A transport charge may apply and will be included in the quotation.",
+    coverageNote: `Based on Moses Mudavadi Road, we serve Nakuru town and the surrounding neighbourhoods. ${transportNote}`,
     faqs: [
       {
         question: "Do you clean windows at height?",

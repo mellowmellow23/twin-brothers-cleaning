@@ -1,5 +1,6 @@
 import { siteConfig, contactChannels, businessHours, googleBusinessProfile, socialLinks } from "@/lib/data/site";
 import { services } from "@/lib/data/services";
+import { serviceCategories, servicesInCategory } from "@/lib/data/categories";
 
 /** Local number in international (E.164) format, e.g. "0723 358 456" -> "+254723358456". */
 const phone = contactChannels
@@ -82,14 +83,20 @@ export function localBusinessSchema() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Cleaning and pest control services",
-      itemListElement: services.map((service) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: service.name,
-          description: service.description,
-          url: `${siteConfig.url}${service.href}`,
-        },
+      itemListElement: serviceCategories.map((category) => ({
+        "@type": "OfferCatalog",
+        name: category.name,
+        itemListElement: servicesInCategory(category, services)
+          .flatMap((group) => group.services)
+          .map((service) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: service.name,
+              description: service.description,
+              url: `${siteConfig.url}${service.href}`,
+            },
+          })),
       })),
     },
   };

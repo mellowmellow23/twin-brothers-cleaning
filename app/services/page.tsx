@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Hero } from "@/components/sections/hero";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { CTABanner } from "@/components/sections/cta-banner";
 import { ServiceCard } from "@/components/cards/service-card";
 import { JsonLd } from "@/components/seo/json-ld";
+import { Icon } from "@/lib/utils/icons";
 
 import { services } from "@/lib/data/services";
+import { serviceCategories, servicesInCategory, categoryHref } from "@/lib/data/categories";
 import { createMetadata } from "@/lib/metadata";
 import { pageGraphSchema, webPageSchema } from "@/lib/schema";
 
 export const metadata: Metadata = createMetadata({
   title: "Professional Cleaning Services in Nakuru",
   description:
-    "Professional residential and commercial cleaning services in Nakuru including house cleaning, office cleaning, sofa cleaning, carpet cleaning, mattress cleaning, post-construction cleaning and pest control.",
+    "Residential, commercial, post-construction, Airbnb housekeeping and pest control services in Nakuru. Starting prices shown.",
   path: "/services",
 });
-
-const residential = services.filter((service) => service.audience === "residential");
-const commercial = services.filter((service) => service.audience === "commercial");
 
 export default function ServicesPage() {
   return (
@@ -37,38 +37,58 @@ export default function ServicesPage() {
       <Hero
         eyebrow="Our services"
         title="Cleaning, pest control and property care for Nakuru."
-        description="Services for homes and hospitality properties, and for businesses and commercial properties. Starting prices are shown where available, and the final quotation is confirmed before any work begins."
+        description="Four service categories for homes, businesses, new builds and hospitality properties. Starting prices are shown where available, and the final quotation is confirmed before any work begins."
         primaryLabel="Request a Quotation"
         primaryHref="/contact"
         secondaryLabel="Contact Us"
         secondaryHref="/contact"
       />
 
-      <section className="container-content py-16" aria-labelledby="residential-heading">
-        <SectionHeading
-          eyebrow="Residential & Hospitality"
-          title="Homes, Airbnbs and hospitality properties"
-          description="Home cleaning, upholstery and carpet cleaning, pest control and Airbnb housekeeping."
-        />
-        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {residential.map((service) => (
-            <ServiceCard key={service.slug} service={service} />
+      <nav className="container-content pt-10" aria-label="Service categories">
+        <ul className="flex flex-wrap gap-3">
+          {serviceCategories.map((category) => (
+            <li key={category.id}>
+              <Link
+                href={categoryHref(category.id)}
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-ink)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+              >
+                <Icon name={category.icon} className="size-4 text-[var(--color-primary)]" />
+                {category.shortName}
+              </Link>
+            </li>
           ))}
-        </div>
-      </section>
+        </ul>
+      </nav>
 
-      <section className="container-content py-16">
-        <SectionHeading
-          eyebrow="Commercial & Property"
-          title="Businesses, developments and commercial properties"
-          description="Post-construction, office and specialist cleaning, and commercial kitchens."
-        />
-        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {commercial.map((service) => (
-            <ServiceCard key={service.slug} service={service} />
+      {serviceCategories.map((category) => (
+        <section
+          key={category.id}
+          id={category.id}
+          className="container-content scroll-mt-24 py-14"
+          aria-labelledby={`${category.id}-heading`}
+        >
+          <SectionHeading
+            eyebrow={category.shortName}
+            title={category.name}
+            description={category.description}
+            id={`${category.id}-heading`}
+          />
+          {servicesInCategory(category, services).map((group) => (
+            <div key={group.title ?? "services"} className="mt-8">
+              {group.title ? (
+                <h3 className="mb-4 font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                  {group.title}
+                </h3>
+              ) : null}
+              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                {group.services.map((service) => (
+                  <ServiceCard key={service.slug} service={service} />
+                ))}
+              </div>
+            </div>
           ))}
-        </div>
-      </section>
+        </section>
+      ))}
 
       <CTABanner
         title="Need a quotation?"

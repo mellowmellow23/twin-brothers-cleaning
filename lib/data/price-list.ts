@@ -25,16 +25,17 @@ export interface PriceListEntry {
 
 /** Order the cards appear in on the home page. */
 export const priceDisplayOrder: string[] = [
+  // Follows the four service categories.
   "house-cleaning",
-  "pest-control",
-  "carpet-cleaning",
   "sofa-cleaning",
+  "carpet-cleaning",
   "mattress-cleaning",
   "office-cleaning",
-  "airbnb-management",
   "restaurant-cleaning",
-  "post-construction-cleaning",
   "commercial-specialist-cleaning",
+  "post-construction-cleaning",
+  "airbnb-management",
+  "pest-control",
 ];
 
 export const priceList: Record<string, PriceListEntry> = {

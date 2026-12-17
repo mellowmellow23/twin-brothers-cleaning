@@ -11,7 +11,7 @@ export const services: ServiceSummary[] = [
     icon: "Home",
     startingPrice: { currency: "KES", from: 6000, unit: "visit", label: "for a 1-bedroom home" },
     href: "/services/house-cleaning",
-    audience: "residential",
+    category: "residential-upholstery",
     keywords: [
       "house cleaning Nakuru",
       "home cleaning Nakuru",
@@ -33,11 +33,11 @@ export const services: ServiceSummary[] = [
     shortName: "Office Cleaning",
     tagline: "Keep your workplace client-ready every day",
     description:
-      "Scheduled commercial cleaning for offices, banks and retail spaces, with after-hours options.",
+      "Scheduled office cleaning and janitorial services for offices, shops and other commercial spaces, on daily, weekly or monthly schedules.",
     icon: "Building2",
     startingPrice: { currency: "KES", from: 6000, unit: "visit", label: "per visit, small office" },
     href: "/services/office-cleaning",
-    audience: "commercial",
+    category: "commercial-facility",
     keywords: [
       "office cleaning Nakuru",
       "commercial cleaning Nakuru",
@@ -63,7 +63,7 @@ export const services: ServiceSummary[] = [
     icon: "Layers",
     startingPrice: { currency: "KES", from: 800, unit: "item", label: "for a 3 x 5 ft carpet" },
     href: "/services/carpet-cleaning",
-    audience: "residential",
+    category: "residential-upholstery",
     keywords: [
       "carpet cleaning Nakuru",
       "steam cleaning carpets Nakuru",
@@ -89,7 +89,7 @@ export const services: ServiceSummary[] = [
     icon: "Sofa",
     startingPrice: { currency: "KES", from: 650, unit: "seat" },
     href: "/services/sofa-cleaning",
-    audience: "residential",
+    category: "residential-upholstery",
     keywords: [
       "sofa cleaning Nakuru",
       "upholstery cleaning Nakuru",
@@ -111,11 +111,11 @@ export const services: ServiceSummary[] = [
     shortName: "Post-Construction",
     tagline: "From building site to move-in ready",
     description:
-      "Full debris removal, dust extraction and detail cleaning after renovation or new-build handover.",
+      "Cleaning after building or renovation: builders\' dust removal, floor and surface cleaning, window and interior detailing, and preparation before occupation or handover.",
     icon: "HardHat",
     startingPrice: { currency: "KES", from: 8000, unit: "visit", label: "for a small unit or apartment" },
     href: "/services/post-construction-cleaning",
-    audience: "commercial",
+    category: "post-construction-handover",
     keywords: [
       "post construction cleaning Nakuru",
       "after builders cleaning Nakuru",
@@ -140,7 +140,7 @@ export const services: ServiceSummary[] = [
     icon: "BedDouble",
     startingPrice: { currency: "KES", from: 1500, unit: "item", label: "per mattress" },
     href: "/services/mattress-cleaning",
-    audience: "residential",
+    category: "residential-upholstery",
     keywords: [
       "mattress cleaning Nakuru",
       "mattress sanitization Nakuru",
@@ -165,7 +165,7 @@ export const services: ServiceSummary[] = [
     icon: "Bug",
     startingPrice: { currency: "KES", from: 4500, unit: "visit", label: "for a 1-bedroom home" },
     href: "/services/pest-control",
-    audience: "residential",
+    category: "hospitality-pest",
     keywords: [
       "pest control Nakuru",
       "fumigation Nakuru",
@@ -190,7 +190,7 @@ export const services: ServiceSummary[] = [
     icon: "Building",
     startingPrice: { currency: "KES", from: 2500, unit: "visit", label: "per turnover, studio or bedsitter" },
     href: "/services/airbnb-management",
-    audience: "residential",
+    category: "hospitality-pest",
     keywords: [
       "airbnb cleaning Nakuru",
       "airbnb housekeeping Nakuru",
@@ -210,7 +210,7 @@ export const services: ServiceSummary[] = [
     icon: "SprayCan",
     startingPrice: { currency: "KES", from: 10000, unit: "visit", label: "for a small kitchen" },
     href: "/services/restaurant-cleaning",
-    audience: "commercial",
+    category: "commercial-facility",
     keywords: [
       "restaurant cleaning Nakuru",
       "commercial kitchen cleaning Nakuru",
@@ -231,7 +231,7 @@ export const services: ServiceSummary[] = [
       "Commercial dusting, high-level dusting and window cleaning for offices, shops and other commercial premises, subject to a safety and capability assessment.",
     icon: "Wind",
     href: "/services/commercial-specialist-cleaning",
-    audience: "commercial",
+    category: "commercial-facility",
     keywords: [
       "commercial dusting Nakuru",
       "high level dusting Nakuru",

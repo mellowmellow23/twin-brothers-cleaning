@@ -46,7 +46,7 @@ export function MobileNav({ items }: { items: NavGroup[] }) {
             <ul className="flex flex-col divide-y divide-[var(--color-border)]">
               {items.map((group) => (
                 <li key={group.label} className="py-1">
-                  {group.items && group.items.length > 0 ? (
+                  {(group.items && group.items.length > 0) || (group.sections && group.sections.length > 0) ? (
                     <div>
                       <button
                         type="button"
@@ -77,17 +77,42 @@ export function MobileNav({ items }: { items: NavGroup[] }) {
                               </Link>
                             </li>
                           ) : null}
-                          {group.items.map((item) => (
-                            <li key={item.href}>
-                              <Link
-                                href={item.href}
-                                onClick={() => setOpen(false)}
-                                className="block rounded-[var(--radius-sm)] px-2 py-2 text-sm text-[var(--color-body)] hover:bg-[var(--color-surface-sunken)]"
-                              >
-                                {item.label}
-                              </Link>
-                            </li>
-                          ))}
+                          {group.sections
+                            ? group.sections.map((section) => (
+                                <li key={section.href} className="mt-2">
+                                  <Link
+                                    href={section.href}
+                                    onClick={() => setOpen(false)}
+                                    className="block px-2 pb-1 pt-2 font-[family-name:var(--font-mono)] text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--color-primary)]"
+                                  >
+                                    {section.label}
+                                  </Link>
+                                  <ul className="flex flex-col gap-1">
+                                    {section.items.map((item) => (
+                                      <li key={item.href}>
+                                        <Link
+                                          href={item.href}
+                                          onClick={() => setOpen(false)}
+                                          className="block rounded-[var(--radius-sm)] px-2 py-2.5 text-sm text-[var(--color-body)] hover:bg-[var(--color-surface-sunken)]"
+                                        >
+                                          {item.label}
+                                        </Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </li>
+                              ))
+                            : group.items?.map((item) => (
+                                <li key={item.href}>
+                                  <Link
+                                    href={item.href}
+                                    onClick={() => setOpen(false)}
+                                    className="block rounded-[var(--radius-sm)] px-2 py-2 text-sm text-[var(--color-body)] hover:bg-[var(--color-surface-sunken)]"
+                                  >
+                                    {item.label}
+                                  </Link>
+                                </li>
+                              ))}
                         </ul>
                       ) : null}
                     </div>
@@ -114,7 +139,7 @@ export function MobileNav({ items }: { items: NavGroup[] }) {
             </Button>
             <Button asChild size="lg">
               <Link href="/contact" onClick={() => setOpen(false)}>
-                Get a Free Quote
+                Request a Quotation
               </Link>
             </Button>
           </div>

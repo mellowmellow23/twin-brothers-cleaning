@@ -7,6 +7,8 @@ export interface SectionHeadingProps {
   align?: "left" | "center";
   className?: string;
   as?: "h1" | "h2" | "h3";
+  /** Id placed on the heading element (used for aria-labelledby). */
+  id?: string;
 }
 
 export function SectionHeading({
@@ -16,6 +18,7 @@ export function SectionHeading({
   align = "left",
   className,
   as: Heading = "h2",
+  id,
 }: SectionHeadingProps) {
   return (
     <div
@@ -30,7 +33,7 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <Heading className="text-3xl font-medium leading-tight text-[var(--color-ink)] sm:text-4xl">
+      <Heading id={id} className="text-3xl font-medium leading-tight text-[var(--color-ink)] sm:text-4xl">
         {title}
       </Heading>
       {description ? (

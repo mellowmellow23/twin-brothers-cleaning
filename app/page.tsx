@@ -5,16 +5,18 @@ import { ServicesPricing } from "@/components/sections/services-pricing";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { AudiencePathways } from "@/components/sections/audience-pathways";
+import { CategoryCards } from "@/components/sections/category-cards";
 import { ReviewCard } from "@/components/cards/review-card";
 import { Timeline } from "@/components/sections/timeline";
 import { GalleryGrid } from "@/components/sections/gallery-grid";
 import { FAQAccordion } from "@/components/sections/faq-accordion";
 import { CTABanner } from "@/components/sections/cta-banner";
 import { JsonLd } from "@/components/seo/json-ld";
-import { whyChooseUs, cleaningProcess, industriesServed, homeFaqs } from "@/lib/data/content";
+import { whyChooseUs, cleaningProcess, homeFaqs, transportNote, workforceStatement } from "@/lib/data/content";
 import { galleryImages } from "@/lib/data/gallery";
 import { testimonials } from "@/lib/data/testimonials";
 import { googleBusinessProfile } from "@/lib/data/site";
+import { locations } from "@/lib/data/locations";
 import { createMetadata } from "@/lib/metadata";
 import { pageGraphSchema, webPageSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
 import { Button } from "@/components/ui/button";
@@ -74,6 +76,8 @@ export default function HomePage() {
 
       <HomeHero />
 
+      <CategoryCards />
+
       <AudiencePathways />
 
       <ServicesPricing />
@@ -88,38 +92,22 @@ export default function HomePage() {
 
       {/* Cleaning Process */}
       <section className="container-content">
-        <SectionHeading eyebrow="How it works" title="From call to clean, in four steps" />
+        <SectionHeading eyebrow="How it works" title="From enquiry to handover, in four steps" />
         <div className="mt-10">
           <Timeline steps={cleaningProcess} />
         </div>
       </section>
 
-      {/* Service area, keyword-rich text for local SEO */}
+      {/* Gallery Preview */}
       <section className="container-content">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-lg leading-relaxed text-muted-foreground">
-            Twin Brothers Cleaning &amp; Pest Control Services is based on Moses Mudavadi Road and
-            serves <strong>Nakuru</strong> town and the surrounding neighbourhoods. For locations
-            outside Nakuru town, a transport charge may apply and is confirmed in your quotation.
-            Whether you need{" "}
-            {serviceAreaLinks.map((item, index) => (
-              <span key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-primary underline underline-offset-4 hover:text-primary/80"
-                >
-                  {item.label}
-                </Link>
-                {index < serviceAreaLinks.length - 2
-                  ? ", "
-                  : index === serviceAreaLinks.length - 2
-                    ? ", or "
-                    : ""}
-              </span>
-            ))}
-            , we bring the equipment and products for the job and confirm your quotation before
-            work begins.
-          </p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading eyebrow="Recent projects" title="Photographs from Twin Brothers jobs in Nakuru" />
+          <Button asChild variant="outline" aria-label="View full cleaning work gallery">
+            <Link href="/gallery">View full gallery</Link>
+          </Button>
+        </div>
+        <div className="mt-10">
+          <GalleryGrid images={galleryImages} />
         </div>
       </section>
 
@@ -140,31 +128,47 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Industries Served */}
-      <section className="container-content">
-        <SectionHeading eyebrow="Who we work with" title="Who we serve" />
-        <div className="mt-10">
-          <FeatureGrid
-            items={industriesServed.map((industry) => ({
-              icon: industry.icon,
-              title: industry.name,
-              description: industry.description,
-            }))}
-            columns={4}
-          />
-        </div>
-      </section>
-
-      {/* Gallery Preview */}
-      <section className="container-content">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading eyebrow="Recent work" title="See the Twin Brothers team at work" />
-          <Button asChild variant="outline" aria-label="View full cleaning work gallery">
-            <Link href="/gallery">View full gallery</Link>
-          </Button>
-        </div>
-        <div className="mt-10">
-          <GalleryGrid images={galleryImages} />
+      {/* Areas served and transport */}
+      <section className="container-content" aria-labelledby="areas-heading">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+          <div>
+            <SectionHeading
+              id="areas-heading"
+              eyebrow="Areas served"
+              title="Based in Nakuru, serving Nakuru"
+              description="Twin Brothers is based on Moses Mudavadi Road and serves Nakuru town and the surrounding neighbourhoods."
+            />
+            <p className="mt-4 text-sm leading-relaxed text-[var(--color-muted)]">{transportNote}</p>
+            <p className="mt-4 text-sm leading-relaxed text-[var(--color-muted)]">{workforceStatement}</p>
+            <Button asChild variant="outline" className="mt-6">
+              <Link href="/locations/nakuru">Cleaning services in Nakuru</Link>
+            </Button>
+          </div>
+          <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+            <p className="text-sm font-semibold text-[var(--color-ink)]">Neighbourhoods we serve include</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {(locations[0]?.areasServed ?? []).map((area) => (
+                <li
+                  key={area}
+                  className="rounded-full border border-[var(--color-border)] px-3 py-1 text-sm text-[var(--color-body)]"
+                >
+                  {area}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm leading-relaxed text-[var(--color-muted)]">
+              Looking for{" "}
+              {serviceAreaLinks.map((item, index) => (
+                <span key={item.href}>
+                  <Link href={item.href} className="text-[var(--color-primary)] underline underline-offset-4">
+                    {item.label}
+                  </Link>
+                  {index < serviceAreaLinks.length - 2 ? ", " : index === serviceAreaLinks.length - 2 ? ", or " : ""}
+                </span>
+              ))}
+              ? Each has its own page with what is included and how to get a quotation.
+            </p>
+          </div>
         </div>
       </section>
 

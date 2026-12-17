@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { whyChooseUs, industriesServed } from "@/lib/data/content";
 import { testimonials } from "@/lib/data/testimonials";
 import { services } from "@/lib/data/services";
+import { workforceStatement } from "@/lib/data/content";
 import { createMetadata } from "@/lib/metadata";
 import { pageGraphSchema, webPageSchema, breadcrumbSchema } from "@/lib/schema";
 import type { Metric } from "@/types";
@@ -18,7 +19,7 @@ import type { Metric } from "@/types";
 export const metadata: Metadata = createMetadata({
   title: "About Us",
   description:
-    "Twin Brothers Cleaning & Pest Control Services is a Nakuru-based business providing cleaning, pest control and property housekeeping for homes, commercial properties and hospitality properties.",
+    "Nakuru-based cleaning, pest control and property housekeeping for homes, commercial properties and hospitality properties.",
   path: "/about",
 });
 
@@ -70,6 +71,10 @@ export default function AboutPage() {
             We work across house, office and post-construction cleaning, carpet, sofa and
             mattress cleaning, Airbnb housekeeping and commercial specialist cleaning — and
             offer pest control alongside it, so one call can cover more than one problem.
+          </p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--color-muted)]">
+            {workforceStatement} We agree the scope with you first, prepare and supervise the
+            job, check the finished work and go through it with you at handover.
           </p>
         </div>
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-lg)] shadow-[var(--shadow-card-hover)] lg:aspect-square">

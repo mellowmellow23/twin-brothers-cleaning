@@ -10,10 +10,34 @@ export interface NavLink {
   description?: string;
 }
 
+export interface NavSection {
+  label: string;
+  href: string;
+  items: NavLink[];
+}
+
 export interface NavGroup {
   label: string;
   href?: string;
   items?: NavLink[];
+  /** Grouped navigation (used for the four service categories). */
+  sections?: NavSection[];
+}
+
+export type ServiceCategoryId =
+  | "residential-upholstery"
+  | "commercial-facility"
+  | "post-construction-handover"
+  | "hospitality-pest";
+
+export interface ServiceCategory {
+  id: ServiceCategoryId;
+  name: string;
+  shortName: string;
+  description: string;
+  icon: LucideIconName;
+  /** Services in this category, optionally split into clearly separate groups. */
+  groups: { title?: string; slugs: string[] }[];
 }
 
 export interface ServiceSummary {
@@ -26,8 +50,8 @@ export interface ServiceSummary {
   startingPrice?: PriceRange;
   href: string;
   keywords?: string[];
-  /** Which homepage pathway the service belongs to. */
-  audience?: "residential" | "commercial";
+  /** Which of the four main service categories the service belongs to. */
+  category: ServiceCategoryId;
 }
 
 export interface PriceRange {

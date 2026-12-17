@@ -2,67 +2,77 @@ import type { FeatureGridItem } from "@/components/sections/feature-grid";
 import type { ProcessStep, Industry, FaqItem } from "@/types";
 import { businessHours } from "./site";
 
+/** One shared sentence so transport is explained the same way everywhere. */
+export const transportNote =
+  "For locations outside Nakuru town, tell us the exact location when you ask for a quotation. A transport charge may apply and is confirmed in your quotation.";
+
+/** How the team is staffed. Used on the About page and in the FAQs. */
+export const workforceStatement =
+  "Twin Brothers has a regular workforce. For larger jobs and busy periods we bring in additional casual workers, so the number of people on a job is matched to its size.";
+
 export const whyChooseUs: FeatureGridItem[] = [
   {
     icon: "Clock",
     title: "Clear starting prices",
     description:
-      "Starting prices are published for every service, and the final quotation is confirmed with you before any work begins.",
+      "Starting prices are published for each service, and the final quotation is confirmed with you before any work begins.",
   },
   {
-    icon: "Building",
-    title: "Homes, businesses and hospitality",
+    icon: "Users",
+    title: "A regular team, with extra hands when needed",
     description:
-      "Residential cleaning, office and post-construction cleaning, Airbnb housekeeping and pest control from one Nakuru business.",
+      "We have a regular workforce and add casual workers for larger jobs and busy periods, so staffing fits the job.",
+  },
+  {
+    icon: "CheckCircle2",
+    title: "Agreed scope",
+    description:
+      "We agree what will be cleaned, and what will not, before work starts, so there are no surprises.",
   },
   {
     icon: "Sparkles",
-    title: "Professional equipment",
+    title: "Prepared and supervised",
     description:
-      "Extraction machines and rotary floor scrubbers for jobs a mop and bucket can't handle.",
+      "Each job is planned with the equipment and products suited to the surface, and supervised while it is done.",
   },
   {
     icon: "ShieldCheck",
-    title: "Products matched to the surface",
+    title: "Quality check and handover",
     description:
-      "Upholstery, carpet, tile and stone are each treated with a product suited to the material.",
-  },
-  {
-    icon: "MessageCircle",
-    title: "Direct contact",
-    description:
-      "Call or WhatsApp the business directly to discuss the job, send photos and agree a quotation.",
+      "We check the finished work and go through it with you at handover, and put right anything that was missed.",
   },
   {
     icon: "Leaf",
     title: "Cleaning and pest control together",
     description:
-      "Twin Brothers is a cleaning and pest control business, so one enquiry can cover both.",
+      "Cleaning and pest control from one Nakuru business, so one enquiry can cover both.",
   },
 ];
 
 export const cleaningProcess: ProcessStep[] = [
   {
     step: 1,
-    title: "Get in touch",
+    title: "Tell us what you need",
     description:
-      "Call, WhatsApp, or fill in the contact form with your property size and the service you need.",
+      "Call, WhatsApp or use the contact form with the service, the property size and the location.",
   },
   {
     step: 2,
-    title: "Get a quote",
-    description: "We confirm scope and price with you before any work is scheduled.",
+    title: "Agree scope and quotation",
+    description:
+      "We confirm what is included and the price with you before any work is scheduled.",
   },
   {
     step: 3,
-    title: "We clean",
+    title: "Preparation and cleaning",
     description:
-      "Our team arrives with the equipment and products for the job.",
+      "The team is sized to the job and arrives with the equipment and products it needs, supervised while the work is done.",
   },
   {
     step: 4,
-    title: "Check and handover",
-    description: "We go through the finished work with you where possible, and put right anything that was missed.",
+    title: "Quality check and handover",
+    description:
+      "We check the finished work and go through it with you, and put right anything that was missed.",
   },
 ];
 
@@ -96,8 +106,11 @@ const hoursSentence = businessHours
 export const homeFaqs: FaqItem[] = [
   {
     question: "Which areas of Nakuru do you serve?",
-    answer:
-      "Twin Brothers is based on Moses Mudavadi Road in Nakuru and serves homes and businesses in and around Nakuru town. For locations outside Nakuru town, tell us the exact location when you ask for a quotation: a transport charge may apply and is included in the quotation.",
+    answer: `Twin Brothers is based on Moses Mudavadi Road in Nakuru and serves homes and businesses in and around Nakuru town. ${transportNote}`,
+  },
+  {
+    question: "Who will be doing the work?",
+    answer: `${workforceStatement} We can't promise the same individuals on every visit, but each job follows an agreed scope and is checked before handover.`,
   },
   {
     question: "Do you bring your own equipment and cleaning products?",

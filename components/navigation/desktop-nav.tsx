@@ -3,16 +3,56 @@
 import Link from "next/link";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import { ChevronDown } from "lucide-react";
-import type { NavGroup } from "@/types";
+import type { NavGroup, NavSection } from "@/types";
 import { Icon } from "@/lib/utils/icons";
-import { services } from "@/lib/data/services";
+import { getServiceBySlug } from "@/lib/data/services";
+
+function ServiceSection({ section }: { section: NavSection }) {
+  return (
+    <div>
+      <NavigationMenu.Link asChild>
+        <Link
+          href={section.href}
+          className="block rounded-[var(--radius-sm)] px-2.5 pb-1 pt-2 font-[family-name:var(--font-mono)] text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--color-primary)] hover:underline"
+        >
+          {section.label}
+        </Link>
+      </NavigationMenu.Link>
+      <ul>
+        {section.items.map((item) => {
+          const service = getServiceBySlug(item.href.replace("/services/", ""));
+          return (
+            <li key={item.href}>
+              <NavigationMenu.Link asChild>
+                <Link
+                  href={item.href}
+                  className="flex items-start gap-3 rounded-[var(--radius-sm)] p-2.5 hover:bg-[var(--color-surface-sunken)]"
+                >
+                  <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+                    <Icon name={service?.icon ?? "Sparkles"} className="size-4" />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-medium text-[var(--color-ink)]">{item.label}</span>
+                    {item.description ? (
+                      <span className="mt-0.5 block text-xs text-[var(--color-muted)]">{item.description}</span>
+                    ) : null}
+                  </span>
+                </Link>
+              </NavigationMenu.Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
 
 export function DesktopNav({ items }: { items: NavGroup[] }) {
   return (
     <NavigationMenu.Root className="hidden lg:block" delayDuration={100}>
       <NavigationMenu.List className="flex items-center gap-1">
         {items.map((group) =>
-          group.items && group.items.length > 0 ? (
+          group.sections && group.sections.length > 0 ? (
             <NavigationMenu.Item key={group.label}>
               <NavigationMenu.Trigger asChild>
                 <Link
@@ -27,70 +67,11 @@ export function DesktopNav({ items }: { items: NavGroup[] }) {
                 </Link>
               </NavigationMenu.Trigger>
               <NavigationMenu.Content className="absolute left-0 top-full w-full data-[motion=from-start]:animate-in data-[motion=from-start]:fade-in">
-                <div className="w-[640px] rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-[var(--shadow-card-hover)]">
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <p className="px-3 pb-1 pt-2 font-[family-name:var(--font-mono)] text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-                        Residential & Hospitality
-                      </p>
-                      <ul>
-                        {services
-                          .filter((service) => service.audience === "residential")
-                          .map((service) => (
-                            <li key={service.slug}>
-                              <NavigationMenu.Link asChild>
-                                <Link
-                                  href={service.href}
-                                  className="flex items-start gap-3 rounded-[var(--radius-sm)] p-2.5 hover:bg-[var(--color-surface-sunken)]"
-                                >
-                                  <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
-                                    <Icon name={service.icon} className="size-4" />
-                                  </span>
-                                  <span>
-                                    <span className="block text-sm font-medium text-[var(--color-ink)]">
-                                      {service.shortName}
-                                    </span>
-                                    <span className="mt-0.5 block text-xs text-[var(--color-muted)]">
-                                      {service.tagline}
-                                    </span>
-                                  </span>
-                                </Link>
-                              </NavigationMenu.Link>
-                            </li>
-                          ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <p className="px-3 pb-1 pt-2 font-[family-name:var(--font-mono)] text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-                        Commercial & Property
-                      </p>
-                      <ul>
-                        {services
-                          .filter((service) => service.audience === "commercial")
-                          .map((service) => (
-                            <li key={service.slug}>
-                              <NavigationMenu.Link asChild>
-                                <Link
-                                  href={service.href}
-                                  className="flex items-start gap-3 rounded-[var(--radius-sm)] p-2.5 hover:bg-[var(--color-surface-sunken)]"
-                                >
-                                  <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
-                                    <Icon name={service.icon} className="size-4" />
-                                  </span>
-                                  <span>
-                                    <span className="block text-sm font-medium text-[var(--color-ink)]">
-                                      {service.shortName}
-                                    </span>
-                                    <span className="mt-0.5 block text-xs text-[var(--color-muted)]">
-                                      {service.tagline}
-                                    </span>
-                                  </span>
-                                </Link>
-                              </NavigationMenu.Link>
-                            </li>
-                          ))}
-                      </ul>
-                    </div>
+                <div className="w-[720px] rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-[var(--shadow-card-hover)]">
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-2">
+                    {group.sections.map((section) => (
+                      <ServiceSection key={section.href} section={section} />
+                    ))}
                   </div>
                   <NavigationMenu.Link asChild>
                     <Link
